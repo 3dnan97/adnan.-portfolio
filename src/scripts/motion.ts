@@ -61,16 +61,30 @@ document.querySelectorAll<HTMLElement>("[data-timeline]").forEach((timeline) => 
 
   const update = () => {
     queued = false;
+    if (!entries.length) return;
+    const first = entries[0];
+    const last = entries[entries.length - 1];
+    // centre of each entry's dot (the ::before marker), relative to the timeline
+    const dotTop = parseFloat(getComputedStyle(first, "::before").top) || 0;
+    const dotY = dotTop + 4.5;
+    const railStart = first.offsetTop + dotY;
+    const railLength = Math.max(0, last.offsetTop + dotY - railStart);
+    timeline.style.setProperty("--rail-start", `${railStart}px`);
+    timeline.style.setProperty("--rail-length", `${railLength}px`);
+
     const focus = window.innerHeight * 0.55;
-    const rect = timeline.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, (focus - rect.top) / rect.height));
+    const top = timeline.getBoundingClientRect().top;
+    const progress = railLength ? Math.min(1, Math.max(0, (focus - (top + railStart)) / railLength)) : 0;
     timeline.style.setProperty("--progress", progress.toFixed(4));
 
-    let current: HTMLElement | undefined;
-    for (const entry of entries) {
-      if (entry.getBoundingClientRect().top <= focus) current = entry;
-    }
-    entries.forEach((entry) => entry.classList.toggle("is-current", entry === current));
+    let currentIndex = -1;
+    entries.forEach((entry, i) => {
+      if (top + entry.offsetTop + dotY <= focus) currentIndex = i;
+    });
+    entries.forEach((entry, i) => {
+      entry.classList.toggle("is-current", i === currentIndex);
+      entry.classList.toggle("is-passed", i < currentIndex);
+    });
   };
 
   const queue = () => {
@@ -82,4 +96,6 @@ document.querySelectorAll<HTMLElement>("[data-timeline]").forEach((timeline) => 
   update();
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", queue);
+  // "show more" changes entry heights → re-measure the rail
+  timeline.addEventListener("toggle", queue, true);
 });

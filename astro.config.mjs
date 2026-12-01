@@ -5,8 +5,8 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: set your production domain to enable canonical URLs + hreflang absolute links.
-  // site: "https://your-domain.dev",
+  // Production URL — enables canonical + absolute hreflang links. Update if you move to a custom domain.
+  site: "https://adnanalkhlaki.netlify.app",
   integrations: [react()],
 
   // Fonts are downloaded at build time and served from this site (no Google CDN → GDPR-friendly + faster).

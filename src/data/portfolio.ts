@@ -172,9 +172,12 @@ const sharedIdentity = {
   name: "Adnan Al-Khlaki",
   shortName: "Adnan",
   email: "adnanalkhlaki@gmail.com",
+  // Intentionally empty: a phone number on a public page invites spam. Set it to show a tel: link.
   phone: "",
   githubUrl: "https://github.com/3dnan97",
   linkedinUrl: "https://www.linkedin.com/in/3dnan997/",
+  // TODO(content): drop a CV PDF into /public/cv/ and set e.g. "/cv/adnan-al-khlaki-cv-en.pdf" per locale.
+  //                Use a version WITHOUT phone number / reference contacts — this file is public.
 };
 
 const sharedStacks = ["Astro", "TypeScript", "Tailwind CSS", "Netlify"];
@@ -187,12 +190,27 @@ const sharedStacks = ["Astro", "TypeScript", "Tailwind CSS", "Netlify"];
  */
 const projectBase: ProjectBase[] = [
   {
+    id: "genai-monitoring",
+    year: 2026,
+    featured: true,
+    internal: true,
+    displayUrl: "internal · genai-hub / monitoring",
+    stacks: ["Python", "Flask", "FastAPI", "Web Components", "Langfuse", "Bootstrap 5"],
+  },
+  {
     id: "data-explorer",
     year: 2025,
     featured: true,
     internal: true,
     displayUrl: "internal · data-explorer",
-    stacks: ["JavaScript", "Flask", "Cosmos DB", "WebSockets", "Bootstrap"],
+    stacks: ["JavaScript", "Flask", "Cosmos DB", "Bootstrap"],
+  },
+  {
+    id: "corporate-portal",
+    year: 2026,
+    featured: true,
+    displayUrl: "in progress · under NDA",
+    stacks: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Docker", "GitHub Actions"],
   },
   {
     id: "solar-site",
@@ -204,15 +222,19 @@ const projectBase: ProjectBase[] = [
   {
     id: "coffee-site",
     year: 2026,
-    featured: true,
-    url: "https://ygcoffee.netlify.app",
+    url: "https://yafagolden.com",
     stacks: sharedStacks,
+  },
+  {
+    id: "job-tracker",
+    year: 2026,
+    stacks: ["React", "TypeScript", "Vite", "Supabase", "Tailwind CSS"],
   },
   {
     id: "react-prototype",
     year: 2025,
     internal: true,
-    stacks: ["React", "TypeScript", "SCSS", "Bootstrap", "Framer Motion"],
+    stacks: ["React", "TypeScript", "SCSS", "Bootstrap"],
   },
   {
     id: "portfolio-site",
@@ -232,9 +254,9 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
   en: {
     locale: "en",
     direction: "ltr",
-    pageTitle: "Adnan Al-Khlaki — Frontend-leaning Full-Stack Developer",
+    pageTitle: "Adnan Al-Khlaki — Full-Stack Developer",
     metaDescription:
-      "Frontend-leaning full-stack developer in Aachen, Germany. I build fast, accessible web apps — and make slow ones fast.",
+      "Full-stack developer in Aachen, Germany. TypeScript, React, Python and PostgreSQL — I build fast, accessible web apps and make slow ones fast.",
     nav: {
       work: "Work",
       experience: "Experience",
@@ -244,15 +266,15 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     identity: {
       ...sharedIdentity,
-      role: "Frontend-leaning Full-Stack Developer",
+      role: "Full-Stack Developer",
       location: "Aachen, Germany",
     },
     hero: {
       name: "Adnan Al-Khlaki",
-      tagline: "I build fast, accessible web apps — and make *slow ones fast.*",
+      tagline: "I build full-stack web apps — and make *slow ones fast.*",
       summary:
-        "Junior full-stack developer based in Aachen, focused on frontend. Shipping production tools at FEV Europe and bilingual client sites — backed by real, measured performance gains.",
-      availability: "Open to junior frontend & full-stack roles",
+        "Full-stack developer in Aachen with a B.Sc. in Computer Science. TypeScript, React and Python from the database to the UI — shipped in production at FEV Europe and for international clients, with performance gains I've measured.",
+      availability: "Open to full-stack roles · Germany, remote or hybrid",
       ctaWork: "See selected work",
       ctaContact: "Get in touch",
       trace: {
@@ -275,33 +297,57 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       contact: "05 — Contact",
     },
     about: {
-      heading: "Building usable, production-ready web applications.",
+      heading: "Frontend polish, backend depth.",
       paragraphs: [
-        "I'm a junior full-stack developer based in Aachen - frontend is where I spend most of my time, but I'm comfortable going deep into the backend when the problem calls for it.",
-        "I'm currently completing my bachelor thesis at FEV Europe GmbH while finishing my B.Sc. in Computer Science at FH Aachen.",
-        "My thesis is on GenAI observability - figuring out how to make LLM behavior in real systems visible, measurable, and actually useful to act on.",
+        "I'm a full-stack developer based in Aachen. I'm happiest where a product's interface meets its backend — React and TypeScript on the front, Python, Node.js and PostgreSQL behind it — and where \"it works\" isn't the finish line, but \"it's fast and it's clear\".",
+        "I recently finished my B.Sc. in Computer Science at FH Aachen. My bachelor thesis at FEV Europe was a monitoring and feedback architecture for the company-wide GenAI platform: usage, AI cost and user feedback, in one place.",
+        "Since October 2026 I work as a freelance full-stack developer, currently architecting a multilingual corporate platform for an international client in a TypeScript monorepo.",
       ],
-      // TODO(content): add German level, work permit status and availability date — German employers look for these.
+      // TODO(content): add work-permit status and availability date — German employers look for these.
       facts: [
         { label: "Based in", value: "Aachen, Germany" },
-        { label: "Education", value: "B.Sc. Computer Science, FH Aachen" },
-        { label: "Focus", value: "Frontend · Performance · GenAI tooling" },
-        { label: "Languages", value: "Arabic · English · German" },
+        { label: "Education", value: "B.Sc. Computer Science, FH Aachen (2026)" },
+        { label: "Focus", value: "Full-stack · Performance · GenAI tooling" },
+        { label: "Languages", value: "Arabic (native) · English (fluent) · German (business fluent)" },
       ],
     },
     experience: {
       heading: "Where I’ve built things.",
       items: [
         {
-          title: "Bachelor Thesis: GenAI Observability & Monitoring",
-          company: "FEV Europe GmbH",
-          period: "Jan 2026 - Present (Planned Jun 2026)",
-          stack: ["Python", "Langfuse", "LLMs", "Telemetry"],
+          title: "Freelance Full-Stack Developer",
+          company: "Self-employed · Remote",
+          period: "Oct 2026 - Present",
+          stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Docker"],
           bullets: [
-            "Investigated practical approaches to track, evaluate, and explain LLM pipeline behavior in production.",
-            "Assessed observability tooling such as Langfuse for tracing, latency, and feedback visibility.",
-            "Built a telemetry SDK prototype and integrating it into internal workflows.",
-            "Designed a unified telemetry model for usage, latency, and feedback signals.",
+            "Architecting a multilingual web platform for an international client in a TypeScript monorepo.",
+            "Building type-safe full-stack services with Next.js, React, Tailwind CSS, NestJS, REST APIs, JWT, PostgreSQL and Prisma.",
+            "Setting up Docker-based development, automated unit / integration / E2E testing and GitHub Actions CI/CD.",
+          ],
+        },
+        {
+          title: "Freelance Frontend Developer",
+          company: "ASAS Power · Yafa Golden Coffee",
+          period: "Feb 2026 - May 2026",
+          stack: ["Astro", "React", "TypeScript", "Tailwind CSS"],
+          bullets: [
+            "Built two bilingual (EN / AR) websites with Astro, React, TypeScript and Tailwind CSS, reaching Lighthouse scores of 95+ for performance and SEO.",
+            "Delivered each project independently from UI/UX design to production deployment, with mobile-first layouts and full RTL/LTR switching.",
+            "Designed a decoupled JSON content system that separates layout from content, so text changes need no code changes.",
+          ],
+        },
+        {
+          title: "Bachelor Thesis: GenAI Monitoring & Feedback Architecture",
+          company: "FEV Europe GmbH",
+          period: "Jan 2026 - Aug 2026",
+          stack: ["Python", "Flask", "FastAPI", "JavaScript", "Langfuse"],
+          bullets: [
+            "Designed and built a hybrid monitoring architecture for the company-wide GenAI Hub that brings active usage, AI executions, token cost and user feedback together.",
+            "Developed a browser-based tracker for active time (inactivity detection, tab visibility, heartbeats) and reusable JavaScript Web Components for thumbs, star and yes/no feedback.",
+            "Built a Python analytics SDK with Flask and FastAPI integrations and relay endpoints around a unified event model.",
+            "Integrated Langfuse for tracing, token and cost tracking and linked user feedback to individual AI executions — after deciding to adopt it rather than rebuild AI observability myself.",
+            "Extended the admin dashboard with active time, tool usage, cost aggregates and feedback analysis.",
+            "Introduced video documentation as a format for presenting results, supporting transparency and asynchronous teamwork.",
           ],
         },
         {
@@ -310,8 +356,8 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
           period: "Sep 2025 - Jan 2026",
           stack: ["JavaScript", "Flask", "Python", "REST"],
           bullets: [
-            "Optimized a backend-heavy review pipeline, reducing analysis runtime from ~4.5 min to ~1 min by parallelizing independent AI/API calls.",
-            "Integrated chat-based exploration features for AI-generated reports and analysis outputs.",
+            "Optimized a backend-heavy review pipeline, reducing analysis runtime from ~4.5 min to ~1 min (−78%) by parallelizing independent AI/API calls.",
+            "Developed interactive GenAI web interfaces, including a real-time streaming chatbot with SharePoint integration.",
             "Maintained and refined responsive UI components (complex steppers and proprietary workflows) across 10+ internal tools in total across internship + working-student periods.",
             "Reviewed code, refactored Flask components and improved API interaction performance for analysis pipelines.",
           ],
@@ -320,24 +366,48 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
           title: "Full-Stack Developer — Intern",
           company: "FEV Europe GmbH",
           period: "Apr 2025 - Aug 2025",
-          stack: ["JavaScript", "Flask", "Cosmos DB", "WebSockets", "React"],
+          stack: ["JavaScript", "Flask", "Cosmos DB", "Socket.IO", "React"],
           bullets: [
-            "Built an end-to-end internal finder tool with map visualizations, advanced filtering, and skeleton loaders.",
+            "Built an end-to-end internal data explorer with multi-filters, table and map views, and skeleton loaders.",
             "Cut initial page load from 5-9s down to ~1.5s through server-side pagination and optimized data handling.",
-            "Reduced pagination latency from ~1.5s to nearly <0.2s using client-side caching and prefetching strategies.",
-            "Resolved timeout issues by moving long-running checks to background Python threads and sending progress updates via WebSocket.",
-            "Implemented dynamic backend querying with chunked/streamed responses for large filtered datasets.",
-            "Prototyped a React-based pilot to evaluate migration paths from vanilla JavaScript.",
-            "Supported onboarding of new team members into internal tools and workflows.",
+            "Reduced pagination latency from ~1.5s to <0.2s using background prefetching and a client-side cache of up to 10 pages.",
+            "Resolved timeout issues by moving long-running checks to background Python threads and sending live progress via Socket.IO.",
+            "Built a document chatbot with streamed answers and citations, and a requirement-review tool with AI-assisted checks and PDF export.",
+            "Engineered prompts so AI responses come back as valid JSON the UI can render reliably.",
+            "Prototyped a React + TypeScript pilot to evaluate migrating from vanilla JavaScript, and supported onboarding of new team members.",
           ],
         },
       ],
     },
     projects: {
       heading: "Things I’ve built.",
-      lede: "Production tools used inside a global engineering company, and client sites that are live today.",
+      lede: "Production tools used inside a global engineering company, a platform for an international client, and client sites that are live today.",
       moreHeading: "More projects",
       items: buildProjects({
+        "genai-monitoring": {
+          title: "GenAI Hub — Monitoring & Feedback",
+          summary:
+            "A hybrid monitoring system for a company-wide GenAI platform: own tracking and feedback components combined with Langfuse for AI observability. It shows who uses which tool, what each AI execution costs and how users rate the result.",
+          impact:
+            "Replaced estimated usage time and cost-blind reporting with measured active time, per-execution token cost and feedback linked to the exact AI run.",
+          badge: "Bachelor thesis · FEV Europe GmbH",
+        },
+        "data-explorer": {
+          title: "Internal Data Explorer",
+          summary:
+            "Full-stack tool that makes large datasets browsable through maps, multi-filters and tables — built end to end, from the Flask backend to the interface.",
+          impact:
+            "Initial load cut from 5-9s to ~1.5s with server-side pagination, then page changes brought under 0.2s with background prefetching and caching.",
+          metric: { value: "5–9s → 1.5s", label: "initial load" },
+          badge: "Internal · FEV Europe GmbH",
+        },
+        "corporate-portal": {
+          title: "Multilingual Corporate Portal & Catalog",
+          summary:
+            "A multilingual corporate website with a curated product catalog and quote requests for an international client — a TypeScript monorepo with a Next.js frontend, a NestJS REST API and PostgreSQL via Prisma.",
+          impact: "Docker-based development, automated unit / integration / E2E tests and GitHub Actions CI/CD from day one.",
+          badge: "In progress · International client",
+        },
         "solar-site": {
           title: "ASAS Power — Corporate Website",
           summary:
@@ -349,7 +419,12 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
           title: "Yafa Golden Coffee — Landing Page",
           summary: "Landing page that brings Yafa's story to life for both Arabic and English speakers, with zero content duplication.",
           impact: "Bilingual presence without the typical overhead - one edit updates all language versions instantly",
-          metric: { value: "EN + AR", label: "from a single content source" },
+        },
+        "job-tracker": {
+          title: "Job Application Tracker",
+          summary:
+            "React + TypeScript single-page app for managing job applications: Supabase authentication with protected routes, full CRUD, a status dashboard, filtering and search.",
+          impact: "Shared state with context + reducer, typed Supabase API hooks, and proper loading, empty and error states.",
         },
         "react-prototype": {
           title: "GenAIHub Prototype",
@@ -359,18 +434,10 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
             "De-risked the migration decision by proving a maintainable component + routing structure (layouts, breadcrumbs) for faster iteration",
           badge: "Internal · FEV Europe GmbH",
         },
-        "data-explorer": {
-          title: "Internal Data Explorer",
-          summary: "Tool that makes large datasets browsable through maps, filters, and tables—turning hidden data into quick insights.",
-          impact:
-            "Load time reduced from 5-9s down to ~1.5s with server-side optimizations, then pagination latency cut from ~1.5s to <0.2s with client-side caching and background prefetching.",
-          metric: { value: "5–9s → 1.5s", label: "initial load" },
-          badge: "Internal · FEV Europe GmbH",
-        },
         "portfolio-site": {
           title: "This Portfolio",
           summary:
-            "A multi-language portfolio built with Astro that manages all content from a single typed source, with full RTL support and a light/dark theme.",
+            "A trilingual portfolio built with Astro: all copy comes from one typed source, with full RTL support, a light/dark theme and Markdown case studies.",
           impact: "Reusable content structure with central content management enabling instant, error-free updates across all languages",
         },
       }),
@@ -378,16 +445,18 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
     skills: {
       heading: "My toolkit.",
       categories: [
-        { title: "Frontend", items: ["JavaScript", "TypeScript", "React", "HTML5 / CSS3", "Tailwind CSS", "Bootstrap", "Astro"] },
-        { title: "Backend", items: ["Python", "Flask", "Java", "REST APIs"] },
-        { title: "Data & Infra", items: ["Azure Cosmos DB", "PostgreSQL", "WebSockets", "Caching / Performance", "Concurrency"] },
-        { title: "Tools & Other", items: ["Git / GitHub", "Netlify", "Linux / Bash", "GenAI / LLMs", "Agile / Scrum"] },
-        { title: "Also familiar with", items: ["Node.js / Express", "Figma", "Docker"] },
+        { title: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "Java"] },
+        { title: "Frontend", items: ["React", "Next.js", "Astro", "HTML5 / CSS3", "Tailwind CSS", "Bootstrap"] },
+        { title: "Backend", items: ["Node.js / Express", "NestJS", "Flask", "FastAPI", "REST APIs", "WebSockets"] },
+        { title: "Data", items: ["PostgreSQL", "Prisma", "Azure Cosmos DB", "Supabase"] },
+        { title: "AI & Observability", items: ["GenAI / LLMs", "Langfuse", "Prompt Engineering"] },
+        { title: "DevOps & Tools", items: ["Git / GitHub", "Docker", "CI/CD", "Linux / Bash", "Netlify"] },
+        { title: "Practices", items: ["Unit / Integration / E2E Testing", "Clean Code", "Design Patterns", "Agile / Scrum", "OWASP Top 10", "Caching / Performance"] },
       ],
     },
     contact: {
       heading: "Let’s build something fast.",
-      intro: "Open to junior frontend or full-stack roles, freelance collaborations, or a good conversation about something meaningful you’re building.",
+      intro: "Open to full-stack roles in Germany — on-site, hybrid or remote — and to freelance collaborations. Tell me what you’re building.",
       footerNote: "Designed & built by Adnan Al-Khlaki · Aachen",
     },
     ui: {
@@ -429,9 +498,9 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
   de: {
     locale: "de",
     direction: "ltr",
-    pageTitle: "Adnan Al-Khlaki — Frontend-orientierter Full-Stack-Entwickler",
+    pageTitle: "Adnan Al-Khlaki — Full-Stack-Entwickler",
     metaDescription:
-      "Frontend-orientierter Full-Stack-Entwickler in Aachen. Ich baue schnelle, barrierefreie Webanwendungen — und mache langsame schnell.",
+      "Full-Stack-Entwickler in Aachen. TypeScript, React, Python und PostgreSQL — ich baue schnelle, barrierefreie Webanwendungen und mache langsame schnell.",
     nav: {
       work: "Projekte",
       experience: "Erfahrung",
@@ -441,15 +510,15 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     identity: {
       ...sharedIdentity,
-      role: "Frontend-orientierter Full-Stack-Entwickler",
+      role: "Full-Stack-Entwickler",
       location: "Aachen, Deutschland",
     },
     hero: {
       name: "Adnan Al-Khlaki",
-      tagline: "Ich baue schnelle, barrierefreie Web-Apps — und mache *langsame schnell.*",
+      tagline: "Ich baue Full-Stack-Webanwendungen — und mache *langsame schnell.*",
       summary:
-        "Junior-Full-Stack-Entwickler in Aachen mit Schwerpunkt Frontend. Produktive Tools bei der FEV Europe und zweisprachige Kundenprojekte — mit echten, gemessenen Performance-Gewinnen.",
-      availability: "Offen für Junior-Frontend- & Full-Stack-Stellen",
+        "Full-Stack-Entwickler in Aachen mit B.Sc. Informatik. TypeScript, React und Python von der Datenbank bis zur Oberfläche — produktiv im Einsatz bei der FEV Europe und für internationale Kunden, mit gemessenen Performance-Gewinnen.",
+      availability: "Offen für Full-Stack-Stellen · Deutschland, remote oder hybrid",
       ctaWork: "Ausgewählte Projekte",
       ctaContact: "Kontakt aufnehmen",
       trace: {
@@ -472,33 +541,57 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       contact: "05 — Kontakt",
     },
     about: {
-      heading: "Entwicklung benutzerfreundlicher, produktionsreifer Webanwendungen.",
+      heading: "Frontend-Feinschliff, Backend-Tiefe.",
       paragraphs: [
-        "Ich bin Junior Full-Stack-Entwickler in Aachen - Frontend ist mein Hauptfeld, aber ich gehe auch gerne tiefer ins Backend, wenn das Problem es verlangt.",
-        "Derzeit schreibe ich meine Bachelorarbeit bei der FEV Europe GmbH und schließe gleichzeitig mein Bachelorstudium der Informatik an der FH Aachen ab.",
-        "Meine Abschlussarbeit befasst sich mit der Beobachtbarkeit von GenAI - es geht darum, herauszufinden, wie man das Verhalten von LLMs in realen Systemen sichtbar und messbar machen und so nutzen kann, dass man darauf reagieren kann.",
+        "Ich bin Full-Stack-Entwickler in Aachen. Am wohlsten fühle ich mich dort, wo die Oberfläche eines Produkts auf sein Backend trifft — React und TypeScript vorne, Python, Node.js und PostgreSQL dahinter — und wo „es funktioniert“ nicht das Ziel ist, sondern „es ist schnell und verständlich“.",
+        "Mein B.Sc. Informatik an der FH Aachen habe ich kürzlich abgeschlossen. Meine Bachelorarbeit bei der FEV Europe war eine Monitoring- und Feedback-Architektur für die unternehmensweite GenAI-Plattform: Nutzung, KI-Kosten und Nutzerfeedback an einem Ort.",
+        "Seit Oktober 2026 arbeite ich freiberuflich als Full-Stack-Entwickler und konzipiere aktuell eine mehrsprachige Unternehmensplattform für einen internationalen Kunden in einem TypeScript-Monorepo.",
       ],
-      // TODO(content): Deutschniveau, Arbeitserlaubnis und Verfügbarkeit ergänzen.
+      // TODO(content): Arbeitserlaubnis und Verfügbarkeitsdatum ergänzen.
       facts: [
         { label: "Standort", value: "Aachen, Deutschland" },
-        { label: "Studium", value: "B.Sc. Informatik, FH Aachen" },
-        { label: "Fokus", value: "Frontend · Performance · GenAI-Tooling" },
-        { label: "Sprachen", value: "Arabisch · Englisch · Deutsch" },
+        { label: "Studium", value: "B.Sc. Informatik, FH Aachen (2026)" },
+        { label: "Fokus", value: "Full-Stack · Performance · GenAI-Tooling" },
+        { label: "Sprachen", value: "Arabisch (Muttersprache) · Englisch (fließend) · Deutsch (verhandlungssicher)" },
       ],
     },
     experience: {
       heading: "Wo ich Dinge gebaut habe.",
       items: [
         {
-          title: "Bachelorarbeit: GenAI Observability & Monitoring",
-          company: "FEV Europe GmbH",
-          period: "01.2026 - Heute (Geplanter Abschluss 06.2026)",
-          stack: ["Python", "Langfuse", "LLMs", "Telemetrie"],
+          title: "Freiberuflicher Full-Stack-Entwickler",
+          company: "Selbstständig · Remote",
+          period: "10.2026 - Heute",
+          stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Docker"],
           bullets: [
-            "Untersuchung praktischer Ansätze, um LLM-Pipelines in Produktion nachvollziehbar zu messen, zu bewerten und erklärbar zu machen.",
-            "Bewertung von Observability-Werkzeuge wie Langfuse für Tracing, Latenz und Feedback-Transparenz.",
-            "Integration von einem Telemetrie-SDK-Prototypen entwickelt und in interne Workflows.",
-            "Entwerfen eines einheitlichen Telemetrie-Modells für Nutzungs-, Latenz- und Feedback-Signale.",
+            "Architektur einer mehrsprachigen Webplattform für einen internationalen Kunden in einem TypeScript-Monorepo.",
+            "Entwicklung typsicherer Full-Stack-Services mit Next.js, React, Tailwind CSS, NestJS, REST-APIs, JWT, PostgreSQL und Prisma.",
+            "Aufbau von Docker-basierter Entwicklung, automatisierten Unit-/Integrations-/E2E-Tests und GitHub-Actions-CI/CD.",
+          ],
+        },
+        {
+          title: "Freiberuflicher Frontend-Entwickler",
+          company: "ASAS Power · Yafa Golden Coffee",
+          period: "02.2026 - 05.2026",
+          stack: ["Astro", "React", "TypeScript", "Tailwind CSS"],
+          bullets: [
+            "Zwei zweisprachige (EN / AR) Websites mit Astro, React, TypeScript und Tailwind CSS entwickelt — Lighthouse 95+ bei Performance und SEO.",
+            "Beide Projekte eigenständig von UI/UX-Design bis Live-Deployment umgesetzt, Mobile-First und mit vollständigem RTL/LTR-Wechsel.",
+            "Ein entkoppeltes JSON-Content-System entworfen, das Layout und Inhalt trennt — Textänderungen erfordern keinen Code.",
+          ],
+        },
+        {
+          title: "Bachelorarbeit: GenAI Monitoring- & Feedback-Architektur",
+          company: "FEV Europe GmbH",
+          period: "01.2026 - 08.2026",
+          stack: ["Python", "Flask", "FastAPI", "JavaScript", "Langfuse"],
+          bullets: [
+            "Hybride Monitoring-Architektur für den unternehmensweiten GenAI Hub entworfen und umgesetzt: aktive Nutzung, KI-Ausführungen, Token-Kosten und Nutzerfeedback an einem Ort.",
+            "Browserbasierten Tracker für aktive Nutzungszeit (Inaktivitätserkennung, Tab-Sichtbarkeit, Heartbeats) und wiederverwendbare JavaScript Web Components für Daumen-, Sterne- und Ja/Nein-Feedback entwickelt.",
+            "Python-Analytics-SDK mit Flask- und FastAPI-Integration sowie Relay-Endpunkten auf Basis eines einheitlichen Event-Modells gebaut.",
+            "Langfuse für Tracing, Token- und Kostenerfassung integriert und Nutzerfeedback einzelnen KI-Ausführungen zugeordnet — nach der Entscheidung, es zu nutzen, statt KI-Observability selbst nachzubauen.",
+            "Das Admin-Dashboard um aktive Nutzungszeit, Tool-Nutzung, Kostenaggregate und Feedback-Auswertung erweitert.",
+            "Videodokumentation als Format zur Ergebnispräsentation eingeführt, das Transparenz und asynchrone Zusammenarbeit unterstützt.",
           ],
         },
         {
@@ -507,34 +600,58 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
           period: "09.2025 - 01.2026",
           stack: ["JavaScript", "Flask", "Python", "REST"],
           bullets: [
-            "Optimierung einer backend-lastigen interne Review-Pipeline und Reduzierung der Analyselaufzeit durch Parallelisierung unabhängiger AI/API-Aufrufe von ~4,5 Minuten auf ~1 Minute.",
-            "Integration von Chatbasierte Explorationsfunktionen für AI-generierte Reports und Analyseergebnisse.",
-            "Umsetzung, weiterentwicklung und Wartung von Responsive UI-Komponenten (komplexe Stepper und proprietäre Workflows) über insgesamt 10+ interne Tools aus Praktikums- und Werkstudentenphase.",
-            "Code-Review, Refactoring von Flask-Komponenten und Verbesserung der API-Interaktionsleistung für Analyse-Pipelines",
+            "Backend-lastige Review-Pipeline optimiert und die Analyselaufzeit durch Parallelisierung unabhängiger AI/API-Aufrufe von ~4,5 Minuten auf ~1 Minute (−78 %) reduziert.",
+            "Interaktive GenAI-Weboberflächen entwickelt, darunter ein Echtzeit-Streaming-Chatbot mit SharePoint-Integration.",
+            "Responsive UI-Komponenten (komplexe Stepper und proprietäre Workflows) über insgesamt 10+ interne Tools aus Praktikums- und Werkstudentenphase umgesetzt, weiterentwickelt und gewartet.",
+            "Code-Reviews, Refactoring von Flask-Komponenten und Verbesserung der API-Interaktionsleistung für Analyse-Pipelines.",
           ],
         },
         {
           title: "Full-Stack Developer — Praktikum",
           company: "FEV Europe GmbH",
           period: "04.2025 - 08.2025",
-          stack: ["JavaScript", "Flask", "Cosmos DB", "WebSockets", "React"],
+          stack: ["JavaScript", "Flask", "Cosmos DB", "Socket.IO", "React"],
           bullets: [
-            "Umsetzung eines internen Finder-Tool end-to-end (Frontend + Backend) mit Kartenvisualisierung, erweitertem Filtering und Skeleton Loadern.",
-            "Verkürzung der Ladezeit der Startseite von 5-9 Sekunden auf ~1,5 Sekunden durch serverseitige Paginierung und optimierte Datenverarbeitung.",
-            "Reduzierung der Paginierungslatenz von ~1,5 Sekunden auf knapp unter 0,2 Sekunden durch clientseitige Caching- und Prefetching-Strategien.",
-            "Timeout-Probleme durch die Verlagerung lang laufender Prüfungen in Python-Hintergrund-Threads und die Übermittlung von Fortschrittsmeldungen über WebSocket gelöst",
-            "Dynamische Backend-Abfragen mit chunked/gestreamten Antworten für große, gefilterte Datensätze implementiert",
-            "Entwicklung eines React-basierten Prototyps zur Bewertung von Migrationspfaden von Vanilla JavaScript.",
-            "Unterstützung bei der Einarbeitung neuer Teammitglieder in interne Tools und Arbeitsabläufe.",
+            "Internen Data Explorer end-to-end umgesetzt, mit Mehrfachfiltern, Tabellen- und Kartenansicht sowie Skeleton Loadern.",
+            "Ladezeit der Startseite von 5-9 Sekunden auf ~1,5 Sekunden verkürzt — durch serverseitige Paginierung und optimierte Datenverarbeitung.",
+            "Paginierungslatenz von ~1,5 Sekunden auf unter 0,2 Sekunden reduziert — durch Prefetching im Hintergrund und einen clientseitigen Cache von bis zu 10 Seiten.",
+            "Timeout-Probleme gelöst, indem lang laufende Prüfungen in Python-Hintergrund-Threads liefen und der Fortschritt live per Socket.IO gemeldet wurde.",
+            "Dokument-Chatbot mit gestreamten Antworten und Zitaten sowie ein Requirement-Review-Tool mit KI-gestützten Prüfungen und PDF-Export gebaut.",
+            "Prompts so gestaltet, dass KI-Antworten zuverlässig als valides JSON für die Oberfläche zurückkommen.",
+            "React-/TypeScript-Prototyp zur Bewertung einer Migration von Vanilla JavaScript entwickelt; Unterstützung bei der Einarbeitung neuer Teammitglieder.",
           ],
         },
       ],
     },
     projects: {
       heading: "Was ich gebaut habe.",
-      lede: "Produktive Tools in einem globalen Engineering-Unternehmen und Kundenwebsites, die heute live sind.",
+      lede: "Produktive Tools in einem globalen Engineering-Unternehmen, eine Plattform für einen internationalen Kunden und Kundenwebsites, die heute live sind.",
       moreHeading: "Weitere Projekte",
       items: buildProjects({
+        "genai-monitoring": {
+          title: "GenAI Hub — Monitoring & Feedback",
+          summary:
+            "Ein hybrides Monitoring-System für eine unternehmensweite GenAI-Plattform: eigene Tracking- und Feedback-Komponenten kombiniert mit Langfuse für KI-Observability. Es zeigt, wer welches Tool nutzt, was jede KI-Ausführung kostet und wie Nutzer das Ergebnis bewerten.",
+          impact:
+            "Geschätzte Nutzungszeiten und kostenblindes Reporting durch gemessene aktive Zeit, Token-Kosten pro Ausführung und Feedback ersetzt, das der konkreten KI-Ausführung zugeordnet ist.",
+          badge: "Bachelorarbeit · FEV Europe GmbH",
+        },
+        "data-explorer": {
+          title: "Interner Data Explorer",
+          summary:
+            "Full-Stack-Tool, das große Datensätze über Karten, Mehrfachfilter und Tabellen durchsuchbar macht — end-to-end gebaut, vom Flask-Backend bis zur Oberfläche.",
+          impact:
+            "Ladezeit durch serverseitige Paginierung von 5–9 s auf ~1,5 s verkürzt, Seitenwechsel dank Prefetching und Caching auf unter 0,2 s gebracht.",
+          metric: { value: "5–9s → 1,5s", label: "initiale Ladezeit" },
+          badge: "Intern · FEV Europe GmbH",
+        },
+        "corporate-portal": {
+          title: "Mehrsprachiges Unternehmensportal & Katalog",
+          summary:
+            "Eine mehrsprachige Unternehmenswebsite mit kuratiertem Produktkatalog und Angebotsanfragen für einen internationalen Kunden — ein TypeScript-Monorepo mit Next.js-Frontend, NestJS-REST-API und PostgreSQL über Prisma.",
+          impact: "Docker-basierte Entwicklung, automatisierte Unit-/Integrations-/E2E-Tests und GitHub-Actions-CI/CD von Anfang an.",
+          badge: "In Arbeit · Internationaler Kunde",
+        },
         "solar-site": {
           title: "ASAS Power — Unternehmenswebsite",
           summary:
@@ -546,7 +663,12 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
           title: "Yafa Golden Coffee — Landing Page",
           summary: "Landing Page, die Yafas Geschichte für arabische und englische Sprachräume zum Leben erweckt - ohne Content-Duplikation.",
           impact: "Zweisprachige Präsenz ohne zusätzlichen Overhead - eine Änderung aktualisiert alle Sprachversionen sofort",
-          metric: { value: "EN + AR", label: "aus einer Content-Quelle" },
+        },
+        "job-tracker": {
+          title: "Job Application Tracker",
+          summary:
+            "React-/TypeScript-Single-Page-App zur Verwaltung von Bewerbungen: Supabase-Authentifizierung mit geschützten Routen, vollständiges CRUD, Status-Dashboard, Filter und Suche.",
+          impact: "Geteilter Zustand mit Context + Reducer, typisierte Supabase-API-Hooks sowie saubere Lade-, Leer- und Fehlerzustände.",
         },
         "react-prototype": {
           title: "GenAIHub-Prototyp",
@@ -556,19 +678,10 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
             "Migrationsentscheidung abgesichert durch Beweis einer wartbaren Komponenten- und Routing-Struktur (Layouts, Breadcrumbs) für schnellere Iteration",
           badge: "Intern · FEV Europe GmbH",
         },
-        "data-explorer": {
-          title: "Interner Data Explorer",
-          summary:
-            "Tool, das große Datensätze durch Karten, Filter und Tabellen durchsuchbar macht - und so verborgene Daten in schnelle Einblicke verwandelt.",
-          impact:
-            "Ladezeit durch serverseitige Optimierungen von 5–9 s auf ca. 1,5 s verkürzt, anschließend Paginierungs-Latenz durch clientseitiges Caching und Prefetching von ca. 1,5 s auf unter 0,2 s reduziert.",
-          metric: { value: "5–9s → 1,5s", label: "initiale Ladezeit" },
-          badge: "Intern · FEV Europe GmbH",
-        },
         "portfolio-site": {
           title: "Dieses Portfolio",
           summary:
-            "Ein mehrsprachiges Portfolio mit Astro, das alle Inhalte aus einer typisierten Quelle verwaltet — inklusive RTL-Unterstützung und Light/Dark-Theme.",
+            "Ein dreisprachiges Portfolio mit Astro: Alle Inhalte stammen aus einer typisierten Quelle, mit vollständiger RTL-Unterstützung, Light/Dark-Theme und Markdown-Case-Studies.",
           impact: "Wiederverwendbare Inhaltsstruktur mit zentraler Inhaltsverwaltung, die sofortige und fehlerfreie Aktualisierungen in allen Sprachen ermöglicht",
         },
       }),
@@ -576,16 +689,18 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
     skills: {
       heading: "Mein Toolkit.",
       categories: [
-        { title: "Frontend", items: ["JavaScript", "TypeScript", "React", "HTML5 / CSS3", "Tailwind CSS", "Bootstrap", "Astro"] },
-        { title: "Backend", items: ["Python", "Flask", "Java", "REST APIs"] },
-        { title: "Daten & Infrastruktur", items: ["Azure Cosmos DB", "PostgreSQL", "WebSockets", "Caching / Performance", "Concurrency"] },
-        { title: "Tools & Weitere", items: ["Git / GitHub", "Netlify", "Linux / Bash", "GenAI / LLMs", "Agile / Scrum"] },
-        { title: "Zusätzliche Kenntnisse", items: ["Node.js / Express", "Figma", "Docker"] },
+        { title: "Sprachen", items: ["TypeScript", "JavaScript", "Python", "SQL", "Java"] },
+        { title: "Frontend", items: ["React", "Next.js", "Astro", "HTML5 / CSS3", "Tailwind CSS", "Bootstrap"] },
+        { title: "Backend", items: ["Node.js / Express", "NestJS", "Flask", "FastAPI", "REST APIs", "WebSockets"] },
+        { title: "Daten", items: ["PostgreSQL", "Prisma", "Azure Cosmos DB", "Supabase"] },
+        { title: "KI & Observability", items: ["GenAI / LLMs", "Langfuse", "Prompt Engineering"] },
+        { title: "DevOps & Tools", items: ["Git / GitHub", "Docker", "CI/CD", "Linux / Bash", "Netlify"] },
+        { title: "Praktiken", items: ["Unit-/Integrations-/E2E-Tests", "Clean Code", "Design Patterns", "Agile / Scrum", "OWASP Top 10", "Caching / Performance"] },
       ],
     },
     contact: {
       heading: "Lass uns etwas Schnelles bauen.",
-      intro: "Ich bin offen für Junior-Frontend- oder Full-Stack-Rollen, Freelance-Zusammenarbeit oder ein gutes Gespräch über ein sinnvolles Produkt.",
+      intro: "Ich bin offen für Full-Stack-Stellen in Deutschland — vor Ort, hybrid oder remote — und für freiberufliche Zusammenarbeit. Erzähl mir, was du baust.",
       footerNote: "Gestaltet & entwickelt von Adnan Al-Khlaki · Aachen",
     },
     ui: {
@@ -627,8 +742,8 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
   ar: {
     locale: "ar",
     direction: "rtl",
-    pageTitle: "عدنان الخلاقي — مطوّر واجهات أمامية و Full-Stack",
-    metaDescription: "مطوّر Full-Stack في آخن، ألمانيا، بتركيز على الواجهة الأمامية. أبني تطبيقات ويب سريعة وسهلة الوصول.",
+    pageTitle: "عدنان الخلاقي — مطوّر Full-Stack",
+    metaDescription: "مطوّر Full-Stack في آخن، ألمانيا. TypeScript وReact وPython وPostgreSQL — أبني تطبيقات ويب سريعة وسهلة الوصول، وأجعل البطيء منها سريعًا.",
     nav: {
       work: "الأعمال",
       experience: "الخبرة",
@@ -639,14 +754,15 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
     identity: {
       ...sharedIdentity,
       shortName: "عدنان",
-      role: "مطوّر واجهات أمامية مع خبرة Full-Stack",
+      role: "مطوّر Full-Stack",
       location: "آخن، ألمانيا",
     },
     hero: {
       name: "عدنان الخلاقي",
-      tagline: "أبني تطبيقات ويب سريعة وسهلة الوصول — *وأجعل البطيء منها سريعًا.*",
-      summary: "مطوّر Full-Stack في آخن بتركيز على الواجهة الأمامية، وأهتم بالتنفيذ النظيف والواجهات الواضحة.",
-      availability: "متاح لفرص Junior Frontend و Full-Stack",
+      tagline: "أبني تطبيقات ويب متكاملة (Full-Stack) — *وأجعل البطيء منها سريعًا.*",
+      summary:
+        "مطوّر Full-Stack في آخن، حاصل على بكالوريوس علوم الحاسوب. TypeScript وReact وPython من قاعدة البيانات حتى الواجهة — أعمال في بيئة الإنتاج لدى FEV Europe ولعملاء دوليين، مع تحسينات أداء مُقاسة.",
+      availability: "متاح لوظائف Full-Stack · ألمانيا، عن بُعد أو هجين",
       ctaWork: "شاهد أعمالي",
       ctaContact: "تواصل معي",
       trace: {
@@ -669,68 +785,116 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       contact: "05 — تواصل",
     },
     about: {
-      heading: "بناء تطبيقات ويب قابلة للاستخدام وجاهزة للإنتاج.",
+      heading: "إتقان الواجهة، وعمق الخلفية.",
       paragraphs: [
-        "أنا مطوّر Full-Stack في آخن، أركز بشكل كبير على الواجهة الأمامية ولدي شغف لبناء واجهات نظيفة وسهلة الاستخدام.",
-        "أنا حالياً أكتب رسالة البكالوريوس في شركة FEV Europe GmbH بينما أكمل درجة البكالوريوس في علوم الحاسوب في FH Aachen.",
-        "تركز رسالتي على مراقبة GenAI - تتبع، تقييم، وفهم سلوك LLM في أنظمة العالم الحقيقي.",
+        "أنا مطوّر Full-Stack في آخن. أكون في أفضل حالاتي حيث تلتقي واجهة المنتج بخلفيته — React وTypeScript في الواجهة، وPython وNode.js وPostgreSQL خلفها — وحيث لا يكون الهدف أن \"يعمل\" فقط، بل أن يكون سريعًا وواضحًا.",
+        "أنهيت مؤخرًا بكالوريوس علوم الحاسوب في FH Aachen. كانت رسالتي في FEV Europe بناء معمارية مراقبة وتغذية راجعة لمنصة GenAI على مستوى الشركة: الاستخدام وتكلفة الذكاء الاصطناعي وآراء المستخدمين في مكان واحد.",
+        "منذ أكتوبر 2026 أعمل كمطوّر Full-Stack مستقل، وأصمّم حاليًا منصة شركة متعددة اللغات لعميل دولي ضمن TypeScript monorepo.",
       ],
       facts: [
         { label: "المقر", value: "آخن، ألمانيا" },
-        { label: "الدراسة", value: "بكالوريوس علوم الحاسوب، FH Aachen" },
-        { label: "التركيز", value: "الواجهة الأمامية · الأداء · أدوات GenAI" },
-        { label: "اللغات", value: "العربية · الإنجليزية · الألمانية" },
+        { label: "الدراسة", value: "بكالوريوس علوم الحاسوب، FH Aachen (2026)" },
+        { label: "التركيز", value: "Full-Stack · الأداء · أدوات GenAI" },
+        { label: "اللغات", value: "العربية (لغة أم) · الإنجليزية (بطلاقة) · الألمانية (مستوى مهني)" },
       ],
     },
     experience: {
       heading: "أين قمت ببناء المنتجات.",
       items: [
         {
-          title: "رسالة البكالوريوس: مراقبة وتتبع GenAI",
-          company: "FEV Europe GmbH",
-          period: "15 يناير 2026 - الآن (العقد حتى 14 يونيو 2026)",
-          stack: ["Python", "Langfuse", "LLMs", "Telemetry"],
+          title: "مطوّر Full-Stack مستقل",
+          company: "عمل حر · عن بُعد",
+          period: "أكتوبر 2026 - الآن",
+          stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Docker"],
           bullets: [
-            "محور البحث: دراسة أساليب عملية لتتبّع سلوك مسارات LLM في الإنتاج وقياسه وشرحه بشكل واضح.",
-            "تقييم المنصات: تقييم أدوات المراقبة مثل Langfuse لتحسين تتبع التنفيذ ورؤية الكمون والتغذية الراجعة.",
-            "التنفيذ: بناء نموذج أولي لـ SDK تليمترية ودمجه في مسارات عمل داخلية.",
-            "معمارية البيانات: تصميم نموذج تليمترية موحّد لإشارات الاستخدام والكمون والتغذية الراجعة.",
+            "تصميم معمارية منصة ويب متعددة اللغات لعميل دولي ضمن TypeScript monorepo.",
+            "بناء خدمات Full-Stack آمنة الأنواع باستخدام Next.js وReact وTailwind CSS وNestJS وREST APIs وJWT وPostgreSQL وPrisma.",
+            "إعداد بيئة تطوير مبنية على Docker واختبارات آلية (Unit / Integration / E2E) وCI/CD عبر GitHub Actions.",
           ],
         },
         {
-          title: "مطوّر واجهات أمامية — عمل طالب (خارجي لدى FEV)",
+          title: "مطوّر واجهات أمامية مستقل",
+          company: "ASAS Power · Yafa Golden Coffee",
+          period: "فبراير 2026 - مايو 2026",
+          stack: ["Astro", "React", "TypeScript", "Tailwind CSS"],
+          bullets: [
+            "بناء موقعين ثنائيي اللغة (EN / AR) باستخدام Astro وReact وTypeScript وTailwind CSS بدرجات Lighthouse تتجاوز 95 في الأداء وSEO.",
+            "تنفيذ كل مشروع باستقلالية من تصميم UI/UX حتى النشر، بواجهات Mobile-First وتبديل كامل بين RTL وLTR.",
+            "تصميم نظام محتوى JSON منفصل يفصل التخطيط عن المحتوى، فلا يحتاج تعديل النصوص إلى تغيير الكود.",
+          ],
+        },
+        {
+          title: "رسالة البكالوريوس: معمارية مراقبة وتغذية راجعة لـ GenAI",
+          company: "FEV Europe GmbH",
+          period: "يناير 2026 - أغسطس 2026",
+          stack: ["Python", "Flask", "FastAPI", "JavaScript", "Langfuse"],
+          bullets: [
+            "تصميم وبناء معمارية مراقبة هجينة لمنصة GenAI Hub على مستوى الشركة، تجمع الاستخدام الفعلي وتنفيذات الذكاء الاصطناعي وتكلفة الـ tokens وآراء المستخدمين.",
+            "تطوير متتبّع في المتصفح لوقت النشاط الفعلي (كشف الخمول، ظهور التبويب، heartbeats) ومكوّنات JavaScript Web Components قابلة لإعادة الاستخدام لتقييمات الإبهام والنجوم ونعم/لا.",
+            "بناء Analytics SDK بلغة Python مع تكامل Flask وFastAPI ونقاط relay فوق نموذج أحداث موحّد.",
+            "دمج Langfuse لتتبّع التنفيذات وقياس الـ tokens والتكلفة، وربط آراء المستخدمين بتنفيذات الذكاء الاصطناعي المحددة — بعد قرار استخدامه بدل إعادة بناء مراقبة الذكاء الاصطناعي بنفسي.",
+            "توسيع لوحة الإدارة بوقت النشاط واستخدام الأدوات وتجميع التكاليف وتحليل التقييمات.",
+            "اعتماد التوثيق بالفيديو كصيغة لعرض النتائج، بما يدعم الشفافية والعمل غير المتزامن.",
+          ],
+        },
+        {
+          title: "مطوّر Full-Stack — عمل طالب (خارجي لدى FEV)",
           company: "RWTH MMP (صاحب العقد) · FEV Europe GmbH (مكان العمل)",
-          period: "15 سبتمبر 2025 - 14 يناير 2026",
+          period: "سبتمبر 2025 - يناير 2026",
           stack: ["JavaScript", "Flask", "Python", "REST"],
           bullets: [
-            "هندسة الأداء: تحسين مسار مراجعة داخلي كثيف على مستوى الـBackend وتقليص زمن التحليل من ~4.5 دقائق إلى ~1 دقيقة عبر موازاة الاستدعاءات المستقلة لـ AI/API.",
-            "ملكية الميزة: دمج ميزات الاستكشاف عبر المحادثة للتقارير الناتجة بالذكاء الاصطناعي ومخرجات التحليل.",
-            "أثر متعدد الأدوات: صيانة وتطوير مكونات واجهة responsive (Stepper معقد وعمليات داخلية خاصة) عبر 10+ أدوات داخلية إجمالًا خلال فترتي التدريب وعمل الطالب.",
-            "جودة الـBackend: إعادة هيكلة مكونات Flask وتحسين أداء التفاعل مع API ضمن مسارات التحليل.",
+            "تحسين مسار مراجعة داخلي كثيف على مستوى الـBackend وتقليص زمن التحليل من ~4.5 دقائق إلى ~1 دقيقة (−78%) عبر موازاة الاستدعاءات المستقلة لـ AI/API.",
+            "تطوير واجهات GenAI تفاعلية، منها روبوت محادثة بالبث اللحظي مع تكامل SharePoint.",
+            "صيانة وتطوير مكونات واجهة responsive (Stepper معقد وعمليات داخلية خاصة) عبر 10+ أدوات داخلية إجمالًا خلال فترتي التدريب وعمل الطالب.",
+            "مراجعة الكود وإعادة هيكلة مكونات Flask وتحسين أداء التفاعل مع API ضمن مسارات التحليل.",
           ],
         },
         {
-          title: "مطوّر واجهات أمامية — تدريب",
+          title: "مطوّر Full-Stack — تدريب",
           company: "FEV Europe GmbH",
-          period: "14 أبريل 2025 - 29 أغسطس 2025",
-          stack: ["JavaScript", "Flask", "Cosmos DB", "WebSockets", "React"],
+          period: "أبريل 2025 - أغسطس 2025",
+          stack: ["JavaScript", "Flask", "Cosmos DB", "Socket.IO", "React"],
           bullets: [
-            "تطوير Full-Stack: بناء أداة Finder داخلية بشكل متكامل (Frontend + Backend) مع خرائط، فلاتر متقدمة، وSkeleton Loaders.",
-            // TODO(content): EN says ~1.5s → <0.2s; this line says ~0ms. Align the numbers.
-            "تحسين الكمون: خفض الكمون المحسوس في pagination من ~1.5 ثانية إلى ما يقارب 0ms عبر caching وprefetching.",
-            "أنظمة لحظية: معالجة مشاكل timeout بنقل الفحوصات طويلة المدة إلى خيوط Python في الخلفية مع بث التقدم عبر WebSocket (Socket.IO).",
-            "مسار البيانات: تنفيذ استعلام Backend ديناميكي مع استجابات chunked/streaming لبيانات كبيرة بعد التصفية.",
-            "نمذجة معمارية: إنشاء نموذج React تجريبي (تنقل + واجهة محادثة) لتقييم مسار الانتقال من Vanilla JavaScript.",
-            "تمكين الفريق: دعم إدماج أعضاء جدد ضمن الأدوات الداخلية ومسارات العمل.",
+            "بناء مستكشف بيانات داخلي بشكل متكامل مع فلاتر متعددة وعرض جداول وخرائط وSkeleton Loaders.",
+            "خفض زمن التحميل الأولي من 5-9 ثوانٍ إلى ~1.5 ثانية عبر pagination من جهة الخادم ومعالجة محسّنة للبيانات.",
+            "خفض زمن التنقل بين الصفحات من ~1.5 ثانية إلى أقل من 0.2 ثانية عبر prefetching في الخلفية وذاكرة تخزين مؤقت لحتى 10 صفحات.",
+            "حل مشاكل timeout بنقل الفحوصات طويلة المدة إلى خيوط Python في الخلفية مع بث التقدم لحظيًا عبر Socket.IO.",
+            "بناء روبوت محادثة للمستندات بإجابات متدفقة ومراجع، وأداة لمراجعة المتطلبات بفحوصات بمساعدة الذكاء الاصطناعي وتصدير PDF.",
+            "صياغة الـ prompts بحيث تعود إجابات الذكاء الاصطناعي بصيغة JSON صالحة تعرضها الواجهة بموثوقية.",
+            "إنشاء نموذج React وTypeScript تجريبي لتقييم الانتقال من Vanilla JavaScript، ودعم إدماج أعضاء جدد في الفريق.",
           ],
         },
       ],
     },
     projects: {
       heading: "ما الذي قمت ببنائه.",
-      lede: "أدوات إنتاجية داخل شركة هندسية عالمية، ومواقع لعملاء تعمل اليوم.",
+      lede: "أدوات إنتاجية داخل شركة هندسية عالمية، ومنصة لعميل دولي، ومواقع لعملاء تعمل اليوم.",
       moreHeading: "مشاريع أخرى",
       items: buildProjects({
+        "genai-monitoring": {
+          title: "GenAI Hub — المراقبة والتغذية الراجعة",
+          summary:
+            "نظام مراقبة هجين لمنصة GenAI على مستوى الشركة: مكوّنات تتبّع وتغذية راجعة خاصة، مدمجة مع Langfuse لمراقبة الذكاء الاصطناعي. يُظهر من يستخدم أي أداة، وكم تكلّف كل عملية تنفيذ، وكيف يقيّم المستخدمون النتيجة.",
+          impact:
+            "استبدال وقت الاستخدام التقديري وتقارير التكلفة المحدودة بوقت نشاط مُقاس وتكلفة tokens لكل تنفيذ وتقييمات مرتبطة بالتنفيذ المحدد.",
+          badge: "رسالة البكالوريوس · FEV Europe GmbH",
+        },
+        "data-explorer": {
+          title: "مستكشف بيانات داخلي",
+          summary:
+            "أداة Full-Stack تجعل مجموعات البيانات الكبيرة قابلة للتصفح عبر الخرائط والفلاتر المتعددة والجداول — بُنيت بشكل متكامل، من خلفية Flask إلى الواجهة.",
+          impact:
+            "خفض زمن التحميل من 5–9 ثوانٍ إلى ~1.5 ثانية عبر pagination من جهة الخادم، وتقليص التنقل بين الصفحات إلى أقل من 0.2 ثانية عبر prefetching والتخزين المؤقت.",
+          metric: { value: "5–9s → 1.5s", label: "التحميل الأولي" },
+          badge: "داخلي · FEV Europe GmbH",
+        },
+        "corporate-portal": {
+          title: "بوابة شركة متعددة اللغات وكتالوج",
+          summary:
+            "موقع شركة متعدد اللغات مع كتالوج منتجات منتقى وطلبات عروض أسعار لعميل دولي — TypeScript monorepo بواجهة Next.js وواجهة برمجية NestJS وقاعدة PostgreSQL عبر Prisma.",
+          impact: "تطوير مبني على Docker واختبارات آلية (Unit / Integration / E2E) وCI/CD عبر GitHub Actions منذ اليوم الأول.",
+          badge: "قيد التنفيذ · عميل دولي",
+        },
         "solar-site": {
           title: "أساس باور — موقع الشركة",
           summary:
@@ -742,26 +906,23 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
           title: "يافع جولدن كوفي — صفحة هبوط",
           summary: "صفحة هبوط تحيي قصة مقهى يافع لمتحدثي اللغة العربية والإنجليزية، بشخصية مميزة.",
           impact: "حضور ثنائي اللغة بدون الإجراءات الإدارية المعتادة - تحديث واحد يحدّث جميع الإصدارات اللغوية على الفور",
-          metric: { value: "EN + AR", label: "من مصدر محتوى واحد" },
+        },
+        "job-tracker": {
+          title: "متتبّع طلبات التوظيف",
+          summary:
+            "تطبيق صفحة واحدة بـ React وTypeScript لإدارة طلبات التوظيف: مصادقة Supabase مع مسارات محمية وعمليات CRUD كاملة ولوحة حالات وتصفية وبحث.",
+          impact: "حالة مشتركة عبر context وreducer، وhooks مكتوبة الأنواع للتعامل مع Supabase، وحالات تحميل وفراغ وخطأ مُعالَجة.",
         },
         "react-prototype": {
           title: "نموذج GenAIHub الأولي",
           summary:
             "نموذج أولي React + Vite لواجهة داخلية لتقييم الانتقال من HTML/JavaScript الثابت إلى مكونات قابلة لإعادة الاستخدام والتوجيه.",
-          impact: "قلّل درجة مخاطر قرار الانتقال بإثبات بنية مكونات وتوجيه قابلة للصيانة (تخطيطات وبطاقات أسفل) لتسريع التكرار",
-          badge: "داخلي · FEV Europe GmbH",
-        },
-        "data-explorer": {
-          title: "مستكشف بيانات داخلي",
-          summary: "أداة عرض بيانات لسير عمل داخلي تجمع الخرائط والفلاتر والواجهات المعتمدة على الجداول.",
-          // TODO(content): aligned with EN numbers — previously said ~50s → <1s.
-          impact: "خفض زمن التحميل من 5–9 ثوانٍ إلى ~1.5 ثانية، وزمن التنقل بين الصفحات من ~1.5 ثانية إلى أقل من 0.2 ثانية.",
-          metric: { value: "5–9s → 1.5s", label: "التحميل الأولي" },
+          impact: "قلّل درجة مخاطر قرار الانتقال بإثبات بنية مكونات وتوجيه قابلة للصيانة (تخطيطات ومسارات تنقل) لتسريع التكرار",
           badge: "داخلي · FEV Europe GmbH",
         },
         "portfolio-site": {
           title: "هذا المعرض",
-          summary: "معرض أعمال متعدد اللغات مبني بـ Astro، يدير كل المحتوى من مصدر واحد مع دعم كامل للعربية (RTL) ووضع داكن.",
+          summary: "معرض أعمال بثلاث لغات مبني بـ Astro، يدير كل المحتوى من مصدر واحد مكتوب الأنواع، مع دعم كامل للعربية (RTL) ووضع داكن ودراسات حالة بصيغة Markdown.",
           impact: "بنية محتوى قابلة لإعادة الاستخدام تدعم لغات متعددة من اليوم الأول بدون إعادة تصميم",
         },
       }),
@@ -769,16 +930,18 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
     skills: {
       heading: "أدواتي التقنية.",
       categories: [
-        { title: "الواجهة الأمامية", items: ["JavaScript", "TypeScript", "React", "HTML5 / CSS3", "Tailwind CSS", "Bootstrap", "Astro"] },
-        { title: "الواجهة الخلفية", items: ["Python", "Flask", "Java", "REST APIs"] },
-        { title: "البيانات والبنية التحتية", items: ["Azure Cosmos DB", "PostgreSQL", "WebSockets", "Caching / Performance", "Concurrency"] },
-        { title: "الأدوات وأخرى", items: ["Git / GitHub", "Netlify", "Linux / Bash", "GenAI / LLMs", "Agile / Scrum"] },
-        { title: "معرفة إضافية", items: ["Node.js / Express", "Figma", "Docker"] },
+        { title: "اللغات", items: ["TypeScript", "JavaScript", "Python", "SQL", "Java"] },
+        { title: "الواجهة الأمامية", items: ["React", "Next.js", "Astro", "HTML5 / CSS3", "Tailwind CSS", "Bootstrap"] },
+        { title: "الواجهة الخلفية", items: ["Node.js / Express", "NestJS", "Flask", "FastAPI", "REST APIs", "WebSockets"] },
+        { title: "البيانات", items: ["PostgreSQL", "Prisma", "Azure Cosmos DB", "Supabase"] },
+        { title: "الذكاء الاصطناعي والمراقبة", items: ["GenAI / LLMs", "Langfuse", "Prompt Engineering"] },
+        { title: "DevOps والأدوات", items: ["Git / GitHub", "Docker", "CI/CD", "Linux / Bash", "Netlify"] },
+        { title: "الممارسات", items: ["Unit / Integration / E2E Testing", "Clean Code", "Design Patterns", "Agile / Scrum", "OWASP Top 10", "Caching / Performance"] },
       ],
     },
     contact: {
       heading: "دعنا نبني شيئًا سريعًا.",
-      intro: "منفتح على فرص Junior Frontend أو Full-Stack، أو تعاون مستقل، أو حتى نقاش جيد حول منتج مفيد تعمل عليه.",
+      intro: "منفتح على وظائف Full-Stack في ألمانيا — في المكان أو هجين أو عن بُعد — وعلى التعاون المستقل. أخبرني بما تبنيه.",
       footerNote: "تصميم وتطوير عدنان الخلاقي · آخن",
     },
     ui: {

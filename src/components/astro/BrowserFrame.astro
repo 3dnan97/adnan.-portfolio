@@ -36,6 +36,7 @@ const tableRows = [
   [0.55, 0.7, 0.6, 0.5],
   [0.8, 0.45, 0.7, 0.35],
   [0.6, 0.6, 0.5, 0.45],
+  [0.75, 0.4, 0.65, 0.5],
 ];
 const pins: Array<[number, number, boolean?]> = [
   [52, 30], [70, 44], [88, 26], [104, 50, true], [121, 34], [139, 57], [150, 28], [76, 62], [163, 46],
@@ -227,6 +228,21 @@ const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
     background: #ffffff;
   }
 
+  /* Small frames (homepage card): drop the extra row so the map keeps some height */
+  .fx {
+    container-type: size;
+  }
+
+  @container (max-width: 700px) {
+    .fx-tr:nth-child(6) {
+      display: none;
+    }
+
+    .fx-tr {
+      padding-block: 0.58em;
+    }
+  }
+
   .fx-filters {
     display: flex;
     align-items: center;
@@ -275,7 +291,7 @@ const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
     display: grid;
     grid-template-columns: 1.2fr 1fr 1.3fr 0.8fr;
     gap: 4%;
-    padding: 0.55em 0.9em;
+    padding: 0.62em 0.9em;
     border-bottom: 1px solid var(--fx-line);
   }
 

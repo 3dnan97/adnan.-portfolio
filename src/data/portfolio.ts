@@ -212,7 +212,6 @@ const projectBase: ProjectBase[] = [
   {
     id: "corporate-portal",
     year: 2026,
-    featured: true,
     displayUrl: "in progress · under NDA",
     stacks: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Docker", "GitHub Actions"],
   },
@@ -226,6 +225,7 @@ const projectBase: ProjectBase[] = [
   {
     id: "coffee-site",
     year: 2026,
+    featured: true,
     url: "https://yafagolden.com",
     stacks: sharedStacks,
   },

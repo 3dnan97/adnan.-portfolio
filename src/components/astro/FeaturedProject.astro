@@ -38,7 +38,7 @@ const primaryHref = caseStudyHref ?? project.url;
   <div class="body">
     <p class="meta mono">
       <span class="idx">{number}</span>
-      <span>{project.year}</span>
+      {project.year && <span>{project.year}</span>}
       {project.badge && <span>{project.badge}</span>}
     </p>
 

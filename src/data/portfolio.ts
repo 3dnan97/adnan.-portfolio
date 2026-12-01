@@ -34,7 +34,8 @@ type SkillCategory = { title: string; items: string[] };
 /** Locale-independent project data — defined once below. */
 type ProjectBase = {
   id: string;
-  year: number;
+  /** Optional — leave out if unknown; the year column then stays empty. */
+  year?: number;
   stacks: string[];
   featured?: boolean;
   url?: string;
@@ -235,6 +236,21 @@ const projectBase: ProjectBase[] = [
     stacks: ["React", "TypeScript", "Vite", "Supabase", "Tailwind CSS"],
   },
   {
+    id: "go-websocket",
+    // TODO(content): year
+    stacks: ["Go", "WebSockets", "JavaScript", "Node.js"],
+  },
+  {
+    id: "sensor-viz",
+    year: 2022,
+    stacks: ["React", "JavaScript", "Express", "REST"],
+  },
+  {
+    id: "minijava-compiler",
+    // TODO(content): year
+    stacks: ["Java", "JavaCC", "JVM Bytecode"],
+  },
+  {
     id: "react-prototype",
     year: 2025,
     internal: true,
@@ -429,6 +445,24 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
           summary:
             "React + TypeScript single-page app for managing job applications: Supabase authentication with protected routes, full CRUD, a status dashboard, filtering and search.",
           impact: "Shared state with context + reducer, typed Supabase API hooks, and proper loading, empty and error states.",
+        },
+        "go-websocket": {
+          title: "Real-Time Ticket System",
+          summary:
+            "A Go server that coordinates multiple JavaScript clients over WebSockets: everyone sees a shared ticket list update live and claims tickets in real time, with mutex-protected shared state and an error when two clients grab the same ticket.",
+          badge: "University project",
+        },
+        "sensor-viz": {
+          title: "Real-Time Sensor Data Visualization",
+          summary:
+            "In an interdisciplinary agile team with an industry partner, I extended a React web app with live visualizations of sensor data streams over REST interfaces, and fixed bugs and refined the UI for stability and usability.",
+          badge: "FH Aachen · Industry partner",
+        },
+        "minijava-compiler": {
+          title: "MiniJava Compiler",
+          summary:
+            "A compiler for a subset of Java: a JavaCC grammar and parser, AST visitors for symbol tables, scoping and type checking, and JVM bytecode generation for loops, conditionals, functions and procedures.",
+          badge: "University project",
         },
         "react-prototype": {
           title: "GenAIHub Prototype",
@@ -674,6 +708,24 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
             "React-/TypeScript-Single-Page-App zur Verwaltung von Bewerbungen: Supabase-Authentifizierung mit geschützten Routen, vollständiges CRUD, Status-Dashboard, Filter und Suche.",
           impact: "Geteilter Zustand mit Context + Reducer, typisierte Supabase-API-Hooks sowie saubere Lade-, Leer- und Fehlerzustände.",
         },
+        "go-websocket": {
+          title: "Echtzeit-Ticketsystem",
+          summary:
+            "Ein Go-Server, der mehrere JavaScript-Clients über WebSockets koordiniert: Alle sehen eine gemeinsame Ticketliste live und übernehmen Tickets in Echtzeit — mit Mutex-geschütztem gemeinsamem Zustand und einer Fehlermeldung, wenn zwei Clients dasselbe Ticket wollen.",
+          badge: "Hochschulprojekt",
+        },
+        "sensor-viz": {
+          title: "Echtzeit-Sensordaten-Visualisierung",
+          summary:
+            "In einem interdisziplinären agilen Team mit einem Industriepartner habe ich eine React-Webanwendung um Live-Visualisierungen von Sensordatenströmen über REST-Schnittstellen erweitert, Fehler behoben und die Oberfläche für Stabilität und Bedienbarkeit verbessert.",
+          badge: "FH Aachen · Industriepartner",
+        },
+        "minijava-compiler": {
+          title: "MiniJava-Compiler",
+          summary:
+            "Ein Compiler für eine Teilmenge von Java: JavaCC-Grammatik und Parser, AST-Visitors für Symboltabellen, Scoping und Typprüfung sowie JVM-Bytecode-Generierung für Schleifen, Verzweigungen, Funktionen und Prozeduren.",
+          badge: "Hochschulprojekt",
+        },
         "react-prototype": {
           title: "GenAIHub-Prototyp",
           summary:
@@ -917,6 +969,24 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
           summary:
             "تطبيق صفحة واحدة بـ React وTypeScript لإدارة طلبات التوظيف: مصادقة Supabase مع مسارات محمية وعمليات CRUD كاملة ولوحة حالات وتصفية وبحث.",
           impact: "حالة مشتركة عبر context وreducer، وhooks مكتوبة الأنواع للتعامل مع Supabase، وحالات تحميل وفراغ وخطأ مُعالَجة.",
+        },
+        "go-websocket": {
+          title: "نظام تذاكر لحظي",
+          summary:
+            "خادم Go ينسّق عدة عملاء JavaScript عبر WebSockets: يرى الجميع قائمة تذاكر مشتركة تتحدث لحظيًا ويحجزون التذاكر فورًا، مع حالة مشتركة محمية بـ mutex ورسالة خطأ عندما يحاول عميلان حجز التذكرة نفسها.",
+          badge: "مشروع جامعي",
+        },
+        "sensor-viz": {
+          title: "عرض بيانات الحساسات لحظيًا",
+          summary:
+            "ضمن فريق Agile متعدد التخصصات مع شريك صناعي، وسّعت تطبيق React بعروض مرئية لحظية لتدفقات بيانات الحساسات عبر واجهات REST، وعالجت الأخطاء وحسّنت الواجهة لثبات وسهولة استخدام أفضل.",
+          badge: "FH Aachen · شريك صناعي",
+        },
+        "minijava-compiler": {
+          title: "مترجم MiniJava",
+          summary:
+            "مترجم لجزء من لغة Java: قواعد ومحلّل JavaCC، وزوّار AST لجداول الرموز والنطاقات وفحص الأنواع، وتوليد JVM bytecode للحلقات والشروط والدوال والإجراءات.",
+          badge: "مشروع جامعي",
         },
         "react-prototype": {
           title: "نموذج GenAIHub الأولي",

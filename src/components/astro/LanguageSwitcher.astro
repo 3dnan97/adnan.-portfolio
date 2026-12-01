@@ -1,55 +1,61 @@
 ---
-import type { Locale } from "../../data/portfolio";
+import { locales, localeLabels, localePath, type Locale } from "../../lib/i18n";
 
 interface Props {
   locale: Locale;
+  label: string;
+  /** Path of the current page per locale; locales without an entry fall back to their homepage. */
+  alternates: Partial<Record<Locale, string>>;
 }
 
-const { locale } = Astro.props;
-
-const languageLinks: Array<{ code: Locale; href: string; label: string }> = [
-  { code: "en", href: "/", label: "EN" },
-  { code: "de", href: "/de/", label: "DE" },
-  { code: "ar", href: "/ar/", label: "AR" },
-];
+const { locale, label, alternates } = Astro.props;
 ---
 
-<nav aria-label="Language switcher" style="display:inline-flex;gap:8px;">
+<nav class="lang" aria-label={label}>
   {
-    languageLinks.map((item) => {
-      const isActive = item.code === locale;
-      return (
-        <a
-          href={item.href}
-          aria-current={isActive ? "page" : undefined}
-          style={`
-          border:1px solid rgba(26,22,18,0.2);
-          background:${isActive ? "#1a1612" : "transparent"};
-          color:${isActive ? "#f5f0e8" : "#1a1612"};
-          padding:6px 10px;
-          font-size:11px;
-          letter-spacing:0.08em;
-          text-transform:uppercase;
-          text-decoration:none;
-          display:inline-flex;
-          align-items:center;
-        `}
-        >
-          {item.label}
-        </a>
-      );
-    })
+    locales.map((code) => (
+      <a
+        href={localePath(code, alternates[code] ?? "")}
+        hreflang={code}
+        lang={code}
+        aria-current={code === locale ? "true" : undefined}
+        title={localeLabels[code].long}
+      >
+        {localeLabels[code].short}
+      </a>
+    ))
   }
 </nav>
 
 <style>
-  a {
-    transition: background-color 0.25s ease, transform 0.25s ease;
+  .lang {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--bg-raised) 60%, transparent);
   }
+
+  a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 34px;
+    height: 28px;
+    padding-inline: 0.5rem;
+    font: 500 0.7rem / 1 var(--ff-mono);
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    transition: color var(--dur-fast), background var(--dur-fast);
+  }
+
   a:hover {
-    background-color: var(--accent) !important;
-    color: var(--bg) !important;
-    border-color: var(--dark) !important;
-    transform: translateY(-3px);
+    color: var(--ink);
+  }
+
+  a[aria-current="true"] {
+    color: var(--bg);
+    background: var(--ink);
   }
 </style>

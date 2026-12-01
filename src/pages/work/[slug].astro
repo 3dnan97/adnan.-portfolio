@@ -1,0 +1,12 @@
+---
+import CaseStudy from "../../views/CaseStudy.astro";
+import { getCaseStudyPaths, type CaseStudy as Entry } from "../../lib/work";
+
+export async function getStaticPaths() {
+  return getCaseStudyPaths("en");
+}
+
+const { entry } = Astro.props as { entry: Entry };
+---
+
+<CaseStudy entry={entry} />

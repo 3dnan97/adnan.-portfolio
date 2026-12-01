@@ -1,0 +1,417 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BrowserFrame from "../components/astro/BrowserFrame.astro";
+import { getPortfolioContent } from "../data/portfolio";
+import { localeBase } from "../lib/i18n";
+import { caseStudyPath, getCaseStudies, getCaseStudyLocales, type CaseStudy } from "../lib/work";
+
+interface Props {
+  entry: CaseStudy;
+}
+
+const { entry } = Astro.props;
+const { locale, slug, data } = entry;
+const content = getPortfolioContent(locale);
+const { ui } = content;
+const project = content.projects.items.find((p) => p.id === slug);
+const { Content } = await render(entry);
+
+const all = await getCaseStudies(locale);
+const next = all.length > 1 ? all[(all.findIndex((c) => c.slug === slug) + 1) % all.length] : undefined;
+
+const alternates = Object.fromEntries((await getCaseStudyLocales(slug)).map((l) => [l, `work/${slug}`]));
+const workHref = `${localeBase(locale)}#work`;
+const liveUrl = data.liveUrl ?? project?.url;
+---
+
+<BaseLayout
+  content={content}
+  title={`${data.title} — ${content.identity.name}`}
+  description={data.summary}
+  alternates={alternates}
+>
+  <article class="case">
+    <header class="case-hero">
+      <div class="container">
+        <a class="back mono" href={workHref}><span aria-hidden="true">←</span> {ui.backToWork}</a>
+        <h1>{data.title}</h1>
+        <p class="lede">{data.summary}</p>
+
+        <dl class="facts">
+          <div>
+            <dt>{ui.caseStudy.role}</dt>
+            <dd>{data.role}</dd>
+          </div>
+          <div>
+            <dt>{ui.caseStudy.timeframe}</dt>
+            <dd>{data.timeframe}</dd>
+          </div>
+          <div class="facts-stack">
+            <dt>{ui.caseStudy.stack}</dt>
+            <dd>
+              <ul class="tag-row">{data.stack.map((s) => <li class="tag">{s}</li>)}</ul>
+            </dd>
+          </div>
+          {
+            liveUrl && (
+              <div>
+                <dt>URL</dt>
+                <dd>
+                  <a class="link-arrow" href={liveUrl} target="_blank" rel="noreferrer">
+                    {liveUrl.replace(/^https?:\/\//, "")} <span aria-hidden="true">↗</span>
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+
+      <div class="container cover">
+        <BrowserFrame
+          url={liveUrl ?? project?.displayUrl ?? slug}
+          title={data.title}
+          image={data.cover ?? project?.cover}
+          alt={data.title}
+          transitionName={`cover-${slug}`}
+          eager
+          sizes="(min-width: 1200px) 1200px, 100vw"
+        />
+        {data.confidential && <p class="confidential mono">{ui.caseStudy.confidential}</p>}
+      </div>
+    </header>
+
+    {
+      data.metrics.length > 0 && (
+        <section class="results container" aria-labelledby="results-title">
+          <h2 id="results-title" class="eyebrow">
+            {ui.caseStudy.results}
+          </h2>
+          <ul class="metrics">
+            {data.metrics.map((m) => (
+              <li class="metric">
+                <span class="m-label">{m.label}</span>
+                <span class="m-values" dir="ltr">
+                  <s class="m-before">{m.before}</s>
+                  <span class="m-arrow" aria-hidden="true">
+                    →
+                  </span>
+                  <span class="m-after">{m.after}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="container">
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        data.gallery.length > 0 && (
+          <div class="gallery">
+            {data.gallery.map((img) => (
+              <figure>
+                <Image src={img.src} alt={img.alt} widths={[600, 1000, 1400]} sizes="(min-width: 900px) 50vw, 100vw" />
+                {img.caption && <figcaption class="mono">{img.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <nav class="case-next container" aria-label={ui.nextProject}>
+      {
+        next ? (
+          <a class="next-card" href={caseStudyPath(locale, next.slug)}>
+            <span class="eyebrow">{ui.nextProject}</span>
+            <span class="next-title">{next.data.title}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <a class="next-card" href={workHref}>
+            <span class="eyebrow">{ui.backToWork}</span>
+            <span class="next-title">{content.projects.heading}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        )
+      }
+      <a class="btn btn--primary" href={`${localeBase(locale)}#contact`}>
+        {content.hero.ctaContact} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-hero {
+    padding-top: clamp(2rem, 1rem + 4vw, 4.5rem);
+  }
+
+  .back {
+    display: inline-flex;
+    gap: 0.5rem;
+    margin-bottom: var(--space-6);
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: var(--accent-ink);
+  }
+
+  :global([dir="rtl"]) .back span {
+    transform: scaleX(-1);
+  }
+
+  h1 {
+    font-size: var(--fs-2xl);
+    max-width: 20ch;
+  }
+
+  .lede {
+    margin-top: var(--space-5);
+    font-size: var(--fs-md);
+    color: var(--ink-2);
+    max-width: 42rem;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--space-5);
+    margin: var(--space-7) 0 0;
+    padding-block: var(--space-5);
+    border-block: 1px solid var(--line);
+  }
+
+  .facts-stack {
+    grid-column: span 2;
+  }
+
+  dt {
+    margin-bottom: 0.35rem;
+    font: 500 var(--fs-xs) / 1.2 var(--ff-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .cover {
+    margin-top: var(--space-7);
+  }
+
+  .confidential {
+    margin-top: var(--space-3);
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+  }
+
+  /* Results */
+  .results {
+    margin-top: var(--space-8);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .metric {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+
+  .m-label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+
+  .m-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-family: var(--ff-mono);
+    unicode-bidi: isolate;
+  }
+
+  .m-before {
+    color: var(--ink-3);
+    text-decoration-color: var(--accent);
+  }
+
+  .m-arrow {
+    color: var(--ink-3);
+  }
+
+  :global([dir="rtl"]) .m-values {
+    justify-content: flex-end;
+  }
+
+  .m-after {
+    font-size: var(--fs-xl);
+    font-weight: 500;
+    color: var(--accent-ink);
+  }
+
+  /* Long-form content */
+  .prose {
+    max-width: 44rem;
+    margin: var(--space-8) auto 0;
+    font-size: var(--fs-md);
+    line-height: 1.75;
+    color: var(--ink-2);
+  }
+
+  .prose :global(h2) {
+    margin: var(--space-7) 0 var(--space-4);
+    font-size: var(--fs-xl);
+    color: var(--ink);
+  }
+
+  .prose :global(h3) {
+    margin: var(--space-6) 0 var(--space-3);
+    font-size: var(--fs-lg);
+    color: var(--ink);
+  }
+
+  .prose :global(p + p) {
+    margin-top: var(--space-4);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: 1.25rem;
+    margin: var(--space-4) 0;
+  }
+
+  .prose :global(li::marker) {
+    color: var(--accent);
+  }
+
+  .prose :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .prose :global(code) {
+    padding: 0.1em 0.35em;
+    font-family: var(--ff-mono);
+    font-size: 0.85em;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-sm);
+  }
+
+  .prose :global(blockquote) {
+    margin: var(--space-6) 0;
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--accent);
+    font-family: var(--ff-display);
+    font-size: var(--fs-lg);
+    color: var(--ink);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-8);
+  }
+
+  .gallery figure {
+    margin: 0;
+  }
+
+  .gallery :global(img) {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .gallery figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+  }
+
+  /* Next */
+  .case-next {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    margin-top: var(--space-9);
+    padding-bottom: var(--section-y);
+  }
+
+  .next-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2) var(--space-5);
+    align-items: end;
+    width: 100%;
+    padding-block: var(--space-6);
+    border-block: 1px solid var(--line-strong);
+    text-decoration: none;
+  }
+
+  .next-card .eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  .next-title {
+    font-family: var(--ff-display);
+    font-size: var(--fs-2xl);
+    line-height: 1.05;
+    transition: color var(--dur-fast);
+  }
+
+  .next-card .arrow {
+    font-size: var(--fs-xl);
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .next-card:hover .next-title {
+    color: var(--accent-ink);
+  }
+
+  .next-card:hover .arrow {
+    transform: translateX(6px);
+  }
+
+  :global([dir="rtl"]) .next-card .arrow {
+    transform: scaleX(-1);
+  }
+
+  :global([dir="rtl"]) .next-card:hover .arrow {
+    transform: scaleX(-1) translateX(6px);
+  }
+
+  @media (max-width: 600px) {
+    .facts-stack {
+      grid-column: auto;
+    }
+  }
+</style>

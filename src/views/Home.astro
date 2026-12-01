@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/astro/Hero.astro";
+import ProjectsShell from "../components/astro/ProjectsShell.astro";
+import ExperienceShell from "../components/astro/ExperienceShell.astro";
+import About from "../components/astro/About.astro";
+import SkillsShell from "../components/astro/SkillsShell.astro";
+import ContactShell from "../components/astro/ContactShell.astro";
+import { getPortfolioContent } from "../data/portfolio";
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const content = getPortfolioContent(Astro.props.locale);
+---
+
+<BaseLayout content={content} onHome>
+  <Hero content={content} />
+  <ProjectsShell content={content} />
+  <ExperienceShell content={content} />
+  <About content={content} />
+  <SkillsShell content={content} />
+  <ContactShell content={content} />
+</BaseLayout>

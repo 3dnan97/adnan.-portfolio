@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useState, type SubmitEvent } from "react";
 
 type Labels = {
   name: string;
@@ -15,212 +15,136 @@ type Labels = {
 interface Props {
   accessKey: string;
   toEmail: string;
-  locale: "en" | "de" | "ar";
   labels: Labels;
 }
 
-type Errors = {
-  name?: string;
-  email?: string;
-  message?: string;
-};
+type Field = "name" | "email" | "message";
+type Errors = Partial<Record<Field, string>>;
+type Status = "idle" | "sending" | "success" | "error";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function ContactForm({ accessKey, toEmail, locale, labels }: Props) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [botcheck, setBotcheck] = useState("");
+/** Contact form posting to Web3Forms. Styling lives in ContactShell.astro (.cf-*). */
+export default function ContactForm({ accessKey, toEmail, labels }: Props) {
+  const uid = useId();
+  const [values, setValues] = useState<Record<Field, string>>({ name: "", email: "", message: "" });
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<Status>("idle");
 
-  const isRtl = locale === "ar";
-
-  const inputBase: React.CSSProperties = useMemo(
-    () => ({
-      width: "100%",
-      background: "transparent",
-      border: "none",
-      borderBottom: "1px solid #3a3630",
-      color: "#f5f0e8",
-      padding: "10px 0",
-      fontSize: "15px",
-      fontFamily: "Inter, system-ui, sans-serif",
-      direction: isRtl ? "rtl" : "ltr",
-      textAlign: isRtl ? ("right" as const) : ("left" as const),
-      outline: "none",
-      transition: "border-color 200ms ease",
-    }),
-    [isRtl],
-  );
+  const update = (field: Field) => (e: { target: { value: string } }) =>
+    setValues((v) => ({ ...v, [field]: e.target.value }));
 
   const validate = () => {
-    const nextErrors: Errors = {};
-    if (!name.trim()) nextErrors.name = labels.requiredError;
-    if (!email.trim()) nextErrors.email = labels.requiredError;
-    else if (!emailRegex.test(email.trim())) nextErrors.email = labels.emailInvalidError;
-    if (!message.trim()) nextErrors.message = labels.requiredError;
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+    const next: Errors = {};
+    if (!values.name.trim()) next.name = labels.requiredError;
+    if (!values.email.trim()) next.email = labels.requiredError;
+    else if (!emailRegex.test(values.email.trim())) next.email = labels.emailInvalidError;
+    if (!values.message.trim()) next.message = labels.requiredError;
+    setErrors(next);
+    return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     setStatus("idle");
     if (!validate()) return;
-
+    if (botcheck) return;
     if (!accessKey.trim()) {
       setStatus("error");
       return;
     }
 
-    if (botcheck.trim()) {
-      return;
-    }
-
     setStatus("sending");
+    const name = values.name.trim();
+    const email = values.email.trim();
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: accessKey,
-          name: name.trim(),
-          email: email.trim(),
-          message: message.trim(),
-          subject: `Portfolio contact from ${name.trim()}`,
-          from_name: name.trim(),
-          replyto: email.trim(),
+          name,
+          email,
+          message: values.message.trim(),
+          subject: `Portfolio contact from ${name}`,
+          from_name: name,
+          replyto: email,
           to: toEmail,
-          botcheck,
+          botcheck: "",
         }),
       });
-
       const result = (await response.json()) as { success?: boolean };
-
       if (!response.ok || !result.success) {
         setStatus("error");
         return;
       }
-
       setStatus("success");
-      setName("");
-      setEmail("");
-      setMessage("");
+      setValues({ name: "", email: "", message: "" });
       setErrors({});
     } catch {
       setStatus("error");
     }
   };
 
-  const focusStyle = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    (e.target as HTMLElement).style.borderBottomColor = "#c4622d";
-  };
-  const blurStyle = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    (e.target as HTMLElement).style.borderBottomColor = "#3a3630";
+  const field = (key: Field, label: string, type: "text" | "email" | "textarea", autoComplete?: string) => {
+    const id = `${uid}-${key}`;
+    const errorId = `${id}-error`;
+    const common = {
+      id,
+      name: key,
+      value: values[key],
+      onChange: update(key),
+      "aria-invalid": Boolean(errors[key]),
+      "aria-describedby": errors[key] ? errorId : undefined,
+      className: "cf-input",
+      autoComplete,
+    };
+    return (
+      <div className="cf-field">
+        <label htmlFor={id} className="cf-label">
+          {label}
+        </label>
+        {type === "textarea" ? <textarea rows={5} {...common} /> : <input type={type} {...common} />}
+        {errors[key] && (
+          <p id={errorId} className="cf-error">
+            {errors[key]}
+          </p>
+        )}
+      </div>
+    );
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: "grid", gap: "18px", maxWidth: "780px", width: "100%", minWidth: 0 }} noValidate>
+    <form className="cf" onSubmit={handleSubmit} noValidate>
       <input
         type="checkbox"
         name="botcheck"
-        style={{ display: "none" }}
+        className="cf-honeypot"
         tabIndex={-1}
         autoComplete="off"
-        checked={Boolean(botcheck)}
-        onChange={(e) => setBotcheck(e.target.checked ? "1" : "")}
+        aria-hidden="true"
+        checked={botcheck}
+        onChange={(e) => setBotcheck(e.target.checked)}
       />
-
-      <label style={{ display: "grid", gap: "6px" }}>
-        <span style={{ color: "#999089", fontSize: "10px", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-          {labels.name}
-        </span>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          style={inputBase}
-          aria-invalid={Boolean(errors.name)}
-          onFocus={focusStyle}
-          onBlur={blurStyle}
-        />
-      </label>
-      {errors.name && <p style={{ margin: "-12px 0 0", color: "#c4622d", fontSize: "12px" }}>{errors.name}</p>}
-
-      <label style={{ display: "grid", gap: "6px" }}>
-        <span style={{ color: "#999089", fontSize: "10px", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-          {labels.email}
-        </span>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          style={inputBase}
-          aria-invalid={Boolean(errors.email)}
-          onFocus={focusStyle}
-          onBlur={blurStyle}
-        />
-      </label>
-      {errors.email && <p style={{ margin: "-12px 0 0", color: "#c4622d", fontSize: "12px" }}>{errors.email}</p>}
-
-      <label style={{ display: "grid", gap: "6px" }}>
-        <span style={{ color: "#999089", fontSize: "10px", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-          {labels.message}
-        </span>
-        <textarea
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          rows={4}
-          style={{ ...inputBase, resize: "vertical", minHeight: "100px" }}
-          aria-invalid={Boolean(errors.message)}
-          onFocus={focusStyle as unknown as React.FocusEventHandler<HTMLTextAreaElement>}
-          onBlur={blurStyle as unknown as React.FocusEventHandler<HTMLTextAreaElement>}
-        />
-      </label>
-      {errors.message && <p style={{ margin: "-12px 0 0", color: "#c4622d", fontSize: "12px" }}>{errors.message}</p>}
-
-      <div style={{ display: "flex", justifyContent: isRtl ? "flex-start" : "flex-end" }}>
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          style={{
-            border: "1px solid #f5f0e8",
-            background: "transparent",
-            color: "#f5f0e8",
-            padding: "12px 28px",
-            fontSize: "12px",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            cursor: "pointer",
-            fontFamily: "Inter, system-ui, sans-serif",
-            transition: "background 200ms ease, color 200ms ease",
-            opacity: status === "sending" ? 0.65 : 1,
-          }}
-          onMouseEnter={(e) => {
-            (e.target as HTMLButtonElement).style.background = "#f5f0e8";
-            (e.target as HTMLButtonElement).style.color = "#1a1612";
-          }}
-          onMouseLeave={(e) => {
-            (e.target as HTMLButtonElement).style.background = "transparent";
-            (e.target as HTMLButtonElement).style.color = "#f5f0e8";
-          }}
-        >
-          {status === "sending" ? labels.sending : labels.submit}
-        </button>
+      <div className="cf-row">
+        {field("name", labels.name, "text", "name")}
+        {field("email", labels.email, "email", "email")}
       </div>
+      {field("message", labels.message, "textarea")}
 
-      {status === "success" && (
-        <p style={{ margin: 0, color: "#8c8580", fontSize: "13px" }}>{labels.success}</p>
-      )}
-      {status === "error" && (
-        <p style={{ margin: 0, color: "#c4622d", fontSize: "13px" }}>{labels.error}</p>
-      )}
+      <div className="cf-actions">
+        <button type="submit" className="btn btn--primary" disabled={status === "sending"}>
+          {status === "sending" ? labels.sending : labels.submit}
+          <span className="arrow" aria-hidden="true">
+            →
+          </span>
+        </button>
+        <p className="cf-status" role="status" aria-live="polite" data-status={status}>
+          {status === "success" ? labels.success : status === "error" ? labels.error : ""}
+        </p>
+      </div>
     </form>
   );
 }

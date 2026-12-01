@@ -1,0 +1,44 @@
+---
+/** The "AK" monogram. Colours follow the current theme via CSS variables. */
+interface Props {
+  size?: number;
+}
+const { size = 32 } = Astro.props;
+const maskId = "logo-spine-cutout";
+---
+
+<svg class="logo-mark" width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <defs>
+    <mask id={maskId}>
+      <rect width="100" height="100" fill="white"></rect>
+      <path d="M50 20 L 50 80" stroke="black" stroke-width="16" stroke-linecap="round"></path>
+    </mask>
+  </defs>
+  <path class="lm-ink" d="M25 80 L 50 20" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+  <path class="lm-ink" d="M50 20 L 50 80" stroke-width="8" stroke-linecap="round"></path>
+  <path class="lm-ink" d="M35 55 L 50 55" stroke-width="8" stroke-linecap="round"></path>
+  <g mask={`url(#${maskId})`}>
+    <path class="lm-accent" d="M50 55 L 75 25" stroke-width="8" stroke-linecap="round"></path>
+    <path class="lm-accent" d="M50 55 L 75 80" stroke-width="8" stroke-linecap="round"></path>
+  </g>
+</svg>
+
+<style>
+  .logo-mark {
+    flex-shrink: 0;
+  }
+  .lm-ink {
+    stroke: var(--ink);
+    transition: stroke var(--dur) var(--ease-out);
+  }
+  .lm-accent {
+    stroke: var(--accent);
+    transition: stroke var(--dur) var(--ease-out);
+  }
+  :global(a:hover) > .logo-mark .lm-ink {
+    stroke: var(--accent);
+  }
+  :global(a:hover) > .logo-mark .lm-accent {
+    stroke: var(--ink);
+  }
+</style>

@@ -1,0 +1,154 @@
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — warm editorial system
+   Light is the default; dark is applied via [data-theme="dark"]
+   (set before paint by the inline script in BaseLayout) or by the
+   OS preference when JS is unavailable.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f5f0e8;
+  --bg-raised: #fbf8f3;
+  --bg-sunken: #ede6da;
+  --inverse-bg: #1a1612;
+  --inverse-raised: #221e19;
+
+  /* Ink */
+  --ink: #1a1612;
+  --ink-2: #4a4540;
+  --ink-3: #6b645e;
+  --inverse-ink: #f5f0e8;
+  --inverse-ink-2: #b4aca3;
+  --inverse-ink-3: #8f877e;
+
+  /* Lines */
+  --line: #e2dacf;
+  --line-strong: #cfc5b8;
+  --inverse-line: #332e28;
+
+  /* Accent (terracotta) — `--accent` for fills/decor, `--accent-ink` for text (AA on --bg) */
+  --accent: #c4622d;
+  --accent-ink: #a64e1f;
+  --accent-soft: rgb(196 98 45 / 0.12);
+  --accent-line: rgb(196 98 45 / 0.35);
+  --on-accent: #fffaf4;
+
+  --success: #3f7d4e;
+
+  /* Typography — font families come from Astro's Fonts API (astro.config.mjs) */
+  --ff-display: var(--font-display), Georgia, serif;
+  --ff-sans: var(--font-sans), system-ui, sans-serif;
+  --ff-mono: var(--font-mono), ui-monospace, monospace;
+
+  --fs-xs: 0.75rem; /* 12 */
+  --fs-sm: 0.875rem; /* 14 */
+  --fs-base: 1rem; /* 16 */
+  --fs-md: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); /* 17–20 */
+  --fs-lg: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem); /* 20–26 */
+  --fs-xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); /* 28–40 */
+  --fs-2xl: clamp(2.25rem, 1.5rem + 3vw, 4rem); /* 36–64 */
+  --fs-hero: clamp(3.25rem, 1.6rem + 7vw, 8.5rem); /* 52–136 */
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --max-w: 1200px;
+  --header-h: 64px;
+
+  /* Shape & depth */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(26 22 18 / 0.06);
+  --shadow: 0 10px 30px -12px rgb(26 22 18 / 0.18);
+  --shadow-lg: 0 30px 60px -20px rgb(26 22 18 / 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 700ms;
+
+  --grain-opacity: 0.035;
+}
+
+/* Arabic: swap both families to a typeface with proper Arabic glyphs */
+:root:lang(ar) {
+  --ff-display: var(--font-arabic), Tahoma, sans-serif;
+  --ff-sans: var(--font-arabic), Tahoma, sans-serif;
+}
+
+/* Dark palette — shared by the explicit toggle and the no-JS OS fallback */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #14110e;
+  --bg-raised: #1c1814;
+  --bg-sunken: #0f0d0b;
+  --inverse-bg: #1e1a16;
+  --inverse-raised: #26211c;
+
+  --ink: #f2ece2;
+  --ink-2: #bdb4a9;
+  --ink-3: #91887e;
+  --inverse-ink: #f2ece2;
+  --inverse-ink-2: #bdb4a9;
+  --inverse-ink-3: #91887e;
+
+  --line: #2b2520;
+  --line-strong: #3d352e;
+  --inverse-line: #36302a;
+
+  --accent: #e07a43;
+  --accent-ink: #ec915f;
+  --accent-soft: rgb(224 122 67 / 0.14);
+  --accent-line: rgb(224 122 67 / 0.4);
+  --on-accent: #1a1209;
+
+  --success: #6fbf84;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 30px 60px -20px rgb(0 0 0 / 0.7);
+
+  --grain-opacity: 0.05;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #14110e;
+    --bg-raised: #1c1814;
+    --bg-sunken: #0f0d0b;
+    --inverse-bg: #1e1a16;
+    --inverse-raised: #26211c;
+    --ink: #f2ece2;
+    --ink-2: #bdb4a9;
+    --ink-3: #91887e;
+    --inverse-ink: #f2ece2;
+    --inverse-ink-2: #bdb4a9;
+    --inverse-ink-3: #91887e;
+    --line: #2b2520;
+    --line-strong: #3d352e;
+    --inverse-line: #36302a;
+    --accent: #e07a43;
+    --accent-ink: #ec915f;
+    --accent-soft: rgb(224 122 67 / 0.14);
+    --accent-line: rgb(224 122 67 / 0.4);
+    --on-accent: #1a1209;
+    --success: #6fbf84;
+    --grain-opacity: 0.05;
+  }
+}

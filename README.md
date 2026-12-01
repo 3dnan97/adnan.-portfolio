@@ -1,75 +1,48 @@
 # Portfolio Site (Astro)
 
-Personal portfolio built with Astro. This repository contains the site source, components, and localized pages (English, Arabic, German).
+Personal portfolio of Adnan Al-Khlaki — built with Astro, trilingual (English, German, Arabic with full RTL), light/dark theme, and case-study pages.
 
-## Project Overview
+## Stack
 
-- **Framework:** Astro (static site)
-- **UI:** Astro components with some React components for interactive parts
-- **Languages:** English (default), Arabic (`/ar`), German (`/de`)
+- **Astro 6** (static output) with scoped component CSS and a token-based design system (`src/styles/tokens.css`)
+- **React** only where interactivity is needed (contact form)
+- **Astro Fonts API** — fonts are downloaded at build time and self-hosted (no Google Fonts CDN)
+- **Content collections** for long-form case studies (Markdown)
 
-## Project Structure
+## Project structure
 
 ```text
-/
-├── public/
-│   └── images/
-├── src/
-│   ├── components/
-│   │   ├── astro/
-│   │   │   ├── About.astro
-│   │   │   ├── ContactShell.astro
-│   │   │   ├── ExperienceShell.astro
-│   │   │   ├── Hero.astro
-│   │   │   ├── LanguageSwitcher.astro
-│   │   │   ├── ProjectsShell.astro
-│   │   │   └── SkillsShell.astro
-│   │   │   ├── SkillIcon.astro
-│   │   └── react/
-│   │       ├── ContactForm.tsx
-│   │       ├── ImpactMetricsPlayground.tsx
-│   │       └── ProjectExplorer.tsx
-│   ├── data/
-│   │   └── portfolio.ts
-│   ├── layouts/
-│   │   └── BaseLayout.astro
-│   └── pages/
-│       ├── index.astro
-│       ├── ar/
-│       │   └── index.astro
-│       └── de/
-│           └── index.astro
-└── package.json
+src/
+├── styles/            tokens.css (colours, type, spacing, dark theme) + global.css
+├── data/portfolio.ts  all homepage copy for en/de/ar (single typed source)
+├── content/work/      case studies: <locale>/<project-id>.md
+├── content.config.ts  case-study schema
+├── lib/               i18n helpers, case-study helpers, text helpers
+├── layouts/           BaseLayout (head/SEO/theme/header/footer)
+├── views/             Home.astro + CaseStudy.astro (shared by every locale)
+├── pages/             thin route files: /, /de/, /ar/, /[locale]/work/[slug]/
+└── components/
+    ├── astro/         Hero, PerfTrace, ProjectsShell, FeaturedProject, BrowserFrame, …
+    └── react/         ContactForm
+docs/case-study-template.md   how to add a case study
 ```
 
-Key areas:
-- `src/components/astro`: presentational components used across pages.
-- `src/components/react`: interactive widgets (contact form, project explorer).
-- `src/data/portfolio.ts`: project and content data used to populate pages.
-- `public/images`: static images used by the site (optimized during build).
+## Editing content
 
-## Features
-
-- Multilingual pages (English, Arabic, German)
-- Hybrid approach: Astro for static rendering + React for interactive bits
-- Responsive layout and image optimization (handled by Astro during build)
+- **Homepage text** → `src/data/portfolio.ts`. Locale-independent project data (stack, URL, year, `featured`) is defined once in `projectBase`; each locale only holds its text.
+- **Project screenshots** → put them in `src/assets/projects/<id>/`, `import` them in `portfolio.ts` and set `cover`. Until then a wireframe placeholder is shown.
+- **CV** → put the PDF in `public/cv/` and set `identity.cvUrl` per locale. The "Download CV" buttons appear automatically.
+- **Case studies** → see `docs/case-study-template.md`. A case study appears on the homepage for every locale that has the Markdown file.
+- **Domain** → set `site` in `astro.config.mjs` to enable canonical URLs and absolute `hreflang` links.
 
 ## Commands
 
-Run these from the project root:
-
 ```bash
 npm install
-npm run dev      # starts dev server (default: http://localhost:4321)
-npm run build    # build static site to ./dist/
-npm run preview  # preview the built site locally
+npm run dev        # http://localhost:4321
+npm run build      # static site → ./dist/
+npm run preview    # preview the build
+npx astro check    # type-check .astro/.ts files
 ```
 
-You can also run `npm run astro -- --help` to access Astro CLI commands.
-
-## Notes
-
-- The site uses `src/layouts/BaseLayout.astro` as the top-level layout.
-- Content and portfolio entries are defined in `src/data/portfolio.ts` and consumed by the pages/components.
-- If you add fonts or new images, place them in `public/` and reference them from components.
-
+Environment: `PUBLIC_WEB3FORMS_ACCESS_KEY` for the contact form.

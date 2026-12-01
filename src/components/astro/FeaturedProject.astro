@@ -14,6 +14,8 @@ const { project, index, ui, caseStudyHref } = Astro.props;
 const number = String(index + 1).padStart(2, "0");
 const displayUrl = project.url ?? project.displayUrl ?? project.id;
 const primaryHref = caseStudyHref ?? project.url;
+// "99/100" → count 0→99 on scroll; values that don't start with a plain integer stay static
+const metricParts = project.metric?.value.match(/^(\d+)(\D.*)?$/);
 ---
 
 <article class:list={["featured reveal", { flip: index % 2 === 1 }]}>
@@ -63,7 +65,18 @@ const primaryHref = caseStudyHref ?? project.url;
     {
       project.metric && (
         <div class="metric">
-          <span class="metric-value"><bdi dir="ltr">{project.metric.value}</bdi></span>
+          <span class="metric-value">
+            <bdi dir="ltr">
+              {metricParts ? (
+                <>
+                  <span data-count={metricParts[1]}>{metricParts[1]}</span>
+                  {metricParts[2]}
+                </>
+              ) : (
+                project.metric.value
+              )}
+            </bdi>
+          </span>
           <span class="metric-label">{project.metric.label}</span>
         </div>
       )
@@ -113,6 +126,10 @@ const primaryHref = caseStudyHref ?? project.url;
   .media:hover :global(.frame) {
     transform: translateY(-6px) rotate(-0.4deg);
     box-shadow: var(--shadow-lg);
+  }
+
+  .media:hover :global(.viewport > *) {
+    transform: scale(1.035);
   }
 
   .flip .media:hover :global(.frame) {

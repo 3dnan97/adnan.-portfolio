@@ -1,5 +1,6 @@
 ---
 import ContactForm from "../react/ContactForm";
+import SplitWords from "./SplitWords.astro";
 import type { PortfolioContent } from "../../data/portfolio";
 
 interface Props {
@@ -21,11 +22,11 @@ const links = [
   <div class="container layout">
     <div class="intro reveal">
       <span class="eyebrow">{content.sectionLabels.contact}</span>
-      <h2 class="headline">{content.contact.heading}</h2>
+      <h2 class="headline"><SplitWords text={content.contact.heading} /></h2>
       <p class="lede">{content.contact.intro}</p>
 
       <div class="email-row">
-        <a class="email" href={`mailto:${identity.email}`}>{identity.email}</a>
+        <a class="email" href={`mailto:${identity.email}`} data-magnetic="0.12">{identity.email}</a>
         <button class="copy" type="button" data-copy={identity.email} data-copied={ui.copied} aria-label={ui.copyEmail}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2"></rect>
@@ -126,6 +127,18 @@ const links = [
 
   .email:hover {
     color: var(--accent-ink);
+    animation: sweep 0.6s var(--ease-out);
+  }
+
+  /* underline re-draws from the reading side on hover */
+  @keyframes sweep {
+    from {
+      background-size: 0% 1px;
+    }
+  }
+
+  :global([dir="rtl"]) .email {
+    background-position: 100% 100%;
   }
 
   .copy {
@@ -250,6 +263,39 @@ const links = [
   .form-wrap :global(.cf-actions .btn[disabled]) {
     opacity: 0.6;
     cursor: progress;
+  }
+
+  .form-wrap :global(.cf-submit[data-status="success"]) {
+    --btn-bg: var(--success);
+    --btn-line: var(--success);
+    --btn-ink: #fff;
+  }
+
+  .form-wrap :global(.cf-spinner) {
+    width: 0.9em;
+    height: 0.9em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: cf-spin 0.7s linear infinite;
+  }
+
+  .form-wrap :global(.cf-check) {
+    display: inline-block;
+    animation: cf-pop 0.45s var(--ease-out);
+  }
+
+  @keyframes cf-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes cf-pop {
+    from {
+      transform: scale(0.3);
+      opacity: 0;
+    }
   }
 
   .form-wrap :global(.cf-status) {

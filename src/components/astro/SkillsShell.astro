@@ -1,19 +1,56 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
 import SkillIcon from "./SkillIcon.astro";
+import SplitWords from "./SplitWords.astro";
 
 interface Props {
   content: PortfolioContent;
 }
 
 const { content } = Astro.props;
+
+// "Where is this skill backed by real work?" — counted from the roles and projects on this page.
+const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, "");
+const aliases: Record<string, string[]> = {
+  azurecosmosdb: ["cosmosdb"],
+  restapis: ["rest"],
+  html5: ["html"],
+  css3: ["css"],
+  gitgithub: ["git", "github", "githubactions"],
+  cicd: ["githubactions"],
+  genaillms: ["llms"],
+  unitintegratione2etesting: [],
+};
+const keysFor = (skill: string) => {
+  const parts = skill.split("/").map(norm).filter(Boolean);
+  return new Set([norm(skill), ...parts, ...parts.flatMap((p) => aliases[p] ?? []), ...(aliases[norm(skill)] ?? [])]);
+};
+const uses = (skill: string) => {
+  const keys = keysFor(skill);
+  const hit = (stack: string[] = []) => stack.some((t) => keys.has(norm(t)));
+  return {
+    roles: content.experience.items.filter((e) => hit(e.stack)).length,
+    projects: content.projects.items.filter((p) => hit(p.stacks)).length,
+  };
+};
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const usageLabel = ({ roles, projects }: { roles: number; projects: number }) => {
+  if (!roles && !projects) return undefined;
+  const parts =
+    content.locale === "de"
+      ? [roles && plural(roles, "Station", "Stationen"), projects && plural(projects, "Projekt", "Projekte")]
+      : content.locale === "ar"
+        ? [roles && `أدوار: ${roles}`, projects && `مشاريع: ${projects}`]
+        : [roles && plural(roles, "role", "roles"), projects && plural(projects, "project", "projects")];
+  return parts.filter(Boolean).join(" · ");
+};
 ---
 
 <section id="skills" class="section">
   <div class="container">
     <header class="section-head reveal">
       <span class="eyebrow">{content.sectionLabels.skills}</span>
-      <h2 class="section-title">{content.skills.heading}</h2>
+      <h2 class="section-title"><SplitWords text={content.skills.heading} /></h2>
     </header>
 
     <dl class="skills">
@@ -24,7 +61,7 @@ const { content } = Astro.props;
             <dd>
               <ul class="skill-list">
                 {category.items.map((item) => (
-                  <li class="skill">
+                  <li class="skill" data-uses={usageLabel(uses(item))}>
                     <SkillIcon name={item} />
                     {item}
                   </li>
@@ -88,6 +125,46 @@ const { content } = Astro.props;
   .skill:hover {
     color: var(--ink);
     border-color: var(--accent-line);
+  }
+
+  /* Hover tooltip: how many roles/projects on this page use the skill */
+  .skill[data-uses] {
+    position: relative;
+    cursor: default;
+  }
+
+  .skill[data-uses]::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin-inline-start: 0.5rem;
+    order: 2;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.55;
+  }
+
+  .skill[data-uses]::after {
+    content: attr(data-uses);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    z-index: 5;
+    padding: 0.35rem 0.6rem;
+    font: 500 0.7rem / 1 var(--ff-mono);
+    white-space: nowrap;
+    color: var(--bg);
+    background: var(--ink);
+    border-radius: var(--radius-sm);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition: opacity var(--dur-fast) ease, transform var(--dur) var(--ease-out);
+  }
+
+  .skill[data-uses]:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 
   @media (max-width: 700px) {

@@ -47,7 +47,7 @@ const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 <div class="frame" style={transitionName ? `view-transition-name:${transitionName}` : undefined}>
   <div class="chrome" aria-hidden="true">
     <span class="lights"><i></i><i></i><i></i></span>
-    <span class="address">{host}</span>
+    <span class="address"><span class="typed" style={`--len:${host.length}`}>{host}</span></span>
   </div>
   <div class="viewport">
     {
@@ -201,6 +201,32 @@ const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background: var(--bg);
+  }
+
+  .viewport > :global(*) {
+    transition: transform 1.2s var(--ease-out);
+  }
+
+  /* address bar "types" the URL when its card scrolls in */
+  .typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+
+  :global(.js .reveal) .typed {
+    max-width: 0;
+  }
+
+  :global(.js .reveal.is-visible) .typed {
+    animation: type-url calc(var(--len) * 45ms) steps(var(--len)) 0.5s forwards;
+  }
+
+  @keyframes type-url {
+    to {
+      max-width: calc(var(--len) * 1ch + 1ch);
+    }
   }
 
   .viewport :global(img) {

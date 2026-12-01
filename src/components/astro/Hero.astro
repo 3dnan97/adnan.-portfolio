@@ -355,10 +355,7 @@ const nameWords = hero.name.split(" ").map((word) =>
     opacity: 1;
   }
 
-  [data-magnetic] {
-    transition: transform 0.35s var(--ease-out), background var(--dur) var(--ease-out),
-      color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
-  }
+
 
   :global(:lang(ar)) .tagline em {
     font-style: normal;
@@ -527,7 +524,7 @@ const nameWords = hero.name.split(" ").map((word) =>
     start();
   }
 
-  /* ── Tilt card + magnetic button (mouse/trackpad only) ── */
+  /* ── Tilt card (mouse/trackpad only) ── */
   if (hero && finePointer && !reduceMotion) {
     const tilt = hero.querySelector<HTMLElement>(".tilt");
     tilt?.addEventListener("pointermove", (e) => {
@@ -546,14 +543,5 @@ const nameWords = hero.name.split(" ").map((word) =>
       tilt.style.setProperty("--ry", "0deg");
     });
 
-    hero.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - (r.left + r.width / 2)) * 0.22;
-        const y = (e.clientY - (r.top + r.height / 2)) * 0.3;
-        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      });
-      el.addEventListener("pointerleave", () => (el.style.transform = ""));
-    });
   }
 </script>

@@ -81,6 +81,7 @@ export default function ContactForm({ accessKey, toEmail, labels }: Props) {
         return;
       }
       setStatus("success");
+      window.setTimeout(() => setStatus((s) => (s === "success" ? "idle" : s)), 6000);
       setValues({ name: "", email: "", message: "" });
       setErrors({});
     } catch {
@@ -135,11 +136,19 @@ export default function ContactForm({ accessKey, toEmail, labels }: Props) {
       {field("message", labels.message, "textarea")}
 
       <div className="cf-actions">
-        <button type="submit" className="btn btn--primary" disabled={status === "sending"}>
+        <button type="submit" className="btn btn--primary cf-submit" disabled={status === "sending"} data-status={status}>
           {status === "sending" ? labels.sending : labels.submit}
-          <span className="arrow" aria-hidden="true">
-            →
-          </span>
+          {status === "sending" ? (
+            <span className="cf-spinner" aria-hidden="true" />
+          ) : status === "success" ? (
+            <span className="cf-check" aria-hidden="true">
+              ✓
+            </span>
+          ) : (
+            <span className="arrow" aria-hidden="true">
+              →
+            </span>
+          )}
         </button>
         <p className="cf-status" role="status" aria-live="polite" data-status={status}>
           {status === "success" ? labels.success : status === "error" ? labels.error : ""}

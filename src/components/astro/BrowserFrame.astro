@@ -30,9 +30,15 @@ const {
   sizes = "(min-width: 1000px) 640px, 100vw",
   illustration,
 } = Astro.props;
-const rows = [0.92, 0.7, 0.84, 0.62, 0.78, 0.66];
-const dots = [
-  [22, 30], [30, 42], [41, 28], [48, 55], [57, 36], [63, 62], [70, 44], [76, 30], [35, 68], [82, 58], [52, 22], [27, 56],
+// Data-explorer drawing (styled like the real internal app: white UI, red Bootstrap accents)
+const tableRows = [
+  [0.7, 0.5, 0.8, 0.4],
+  [0.55, 0.7, 0.6, 0.5],
+  [0.8, 0.45, 0.7, 0.35],
+  [0.6, 0.6, 0.5, 0.45],
+];
+const pins: Array<[number, number, boolean?]> = [
+  [52, 30], [70, 44], [88, 26], [104, 50, true], [121, 34], [139, 57], [150, 28], [76, 62], [163, 46],
 ];
 const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 ---
@@ -54,38 +60,61 @@ const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
           fetchpriority={eager ? "high" : undefined}
         />
       ) : illustration === "table-map" ? (
-        <div class="sketch" role="img" aria-label={`${title} — illustration`}>
-          <div class="s-filters">
-            <span class="s-chip">region ×</span>
-            <span class="s-chip">type ×</span>
-            <span class="s-chip">status ×</span>
-            <span class="s-search" />
+        <div class="fx" role="img" aria-label={`${title} — illustration`}>
+          <div class="fx-filters">
+            <span class="fx-chip">Region <b>×</b></span>
+            <span class="fx-chip">Type <b>×</b></span>
+            <span class="fx-chip">Status <b>×</b></span>
+            <span class="fx-input" />
+            <span class="fx-btn">Add filter</span>
           </div>
-          <div class="s-body">
-            <div class="s-table">
-              <span class="s-th" />
-              {rows.map((w, i) => (
-                <span class:list={["s-tr", { "s-tr--on": i === 2 }]}>
-                  <i style={`width:${w * 100}%`} />
-                </span>
-              ))}
+          <div class="fx-table">
+            <div class="fx-tr fx-th">
+              {[0.5, 0.4, 0.55, 0.35].map((w) => <i style={`width:${w * 100}%`} />)}
             </div>
-            <svg class="s-map" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <path d="M0 20 H100 M0 40 H100 M0 60 H100 M25 0 V80 M50 0 V80 M75 0 V80" class="s-grid" />
-              {dots.map(([x, y], i) => (
-                <circle cx={x} cy={y} r={i === 3 ? 3.2 : 2} class:list={["s-dot", { "s-dot--on": i === 3 }]} />
-              ))}
-            </svg>
+            {tableRows.map((cells, r) => (
+              <div class:list={["fx-tr", { "fx-tr--on": r === 1 }]}>
+                {cells.map((w) => <i style={`width:${w * 100}%`} />)}
+              </div>
+            ))}
+            <div class="fx-pager">
+              <span>«</span>
+              <span>1</span>
+              <span class="on">2</span>
+              <span>3</span>
+              <span>…</span>
+              <span>26</span>
+              <span>»</span>
+            </div>
           </div>
-          <div class="s-pager">
-            <span>‹</span>
-            <span>1</span>
-            <span class="on">2</span>
-            <span class="pre">3</span>
-            <span>…</span>
-            <span>26</span>
-            <span>›</span>
-            <em>prefetched · cached</em>
+          <div class="fx-mapwrap">
+          <svg class="fx-map" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="200" height="80" fill="#f2efe9" />
+            <path d="M8 6 h30 v14 h-30z M150 62 h40 v16 h-40z M112 4 h22 v12 h-22z" fill="#cdebb0" />
+            <path d="M-5 58 C 30 48, 55 70, 90 60 S 150 40, 205 52" fill="none" stroke="#aad3df" stroke-width="7" />
+            <g fill="#d9d0c9">
+              <rect x="44" y="8" width="8" height="6" /><rect x="56" y="9" width="6" height="5" />
+              <rect x="70" y="14" width="9" height="6" /><rect x="96" y="18" width="7" height="7" />
+              <rect x="128" y="24" width="10" height="6" /><rect x="170" y="14" width="8" height="8" />
+              <rect x="20" y="30" width="9" height="7" /><rect x="60" y="34" width="6" height="6" />
+            </g>
+            <g fill="none" stroke-linecap="round">
+              <path d="M0 24 H200 M64 0 V80 M140 0 L120 80 M0 44 L200 36" stroke="#cfc6bc" stroke-width="3.4" />
+              <path d="M0 24 H200 M64 0 V80 M140 0 L120 80 M0 44 L200 36" stroke="#ffffff" stroke-width="2.4" />
+              <path d="M30 0 L40 80 M100 0 C 104 30, 96 50, 104 80 M170 0 V80" stroke="#ffffff" stroke-width="1.3" />
+              <path d="M0 24 H200" stroke="#fcd6a4" stroke-width="2.2" />
+            </g>
+            {pins.map(([x, y, on]) => (
+              <path
+                transform={`translate(${x} ${y}) scale(${on ? 0.62 : 0.45})`}
+                d="M0 0 C-3 -5 -6 -8 -6 -12 A6 6 0 1 1 6 -12 C6 -8 3 -5 0 0 Z"
+                fill={on ? "#b02a37" : "#dc3545"}
+                stroke="#ffffff"
+                stroke-width="1.4"
+              />
+            ))}
+          </svg>
+          <span class="fx-attr">© OpenStreetMap</span>
           </div>
         </div>
       ) : (
@@ -181,145 +210,143 @@ const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
     transition: transform 1.2s var(--ease-out);
   }
 
-  /* ── Drawn schematic: data explorer (filters · table · map · pager) ── */
-  .sketch {
+  /* ── Drawn data explorer: fixed light theme, like a real screenshot of the internal app ── */
+  .fx {
+    --fx-red: #dc3545;
+    --fx-line: #dee2e6;
+    --fx-muted: #ced4da;
     display: grid;
-    grid-template-rows: auto 1fr auto;
-    gap: 5%;
+    grid-template-rows: auto auto 1fr;
+    gap: 3.5%;
     height: 100%;
-    padding: 5% 5.5%;
-    font-family: var(--ff-mono);
-    font-size: clamp(0.5rem, 0.35rem + 0.45vw, 0.68rem);
-    color: var(--ink-3);
-    background:
-      radial-gradient(120% 80% at 100% 0%, var(--accent-soft), transparent 60%),
-      var(--bg);
+    padding: 3.5% 4%;
+    font-family: var(--ff-sans);
+    font-size: clamp(0.5rem, 0.3rem + 0.5vw, 0.72rem);
+    line-height: 1;
+    color: #495057;
+    background: #ffffff;
   }
 
-  .s-filters {
+  .fx-filters {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 0.6em;
   }
 
-  .s-chip {
-    padding: 0.2em 0.7em;
-    border: 1px solid var(--accent-line);
-    border-radius: var(--radius-pill);
-    color: var(--accent-ink);
-    background: var(--accent-soft);
+  .fx-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.45em 0.7em;
+    border: 1px solid var(--fx-line);
+    border-radius: 0.4em;
+    background: #f8f9fa;
     white-space: nowrap;
   }
 
-  .s-search {
-    flex: 1;
-    height: 1.9em;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-    background: var(--bg-raised);
+  .fx-chip b {
+    color: var(--fx-red);
+    font-weight: 600;
   }
 
-  .s-body {
+  .fx-input {
+    flex: 1;
+    height: 2.1em;
+    border: 1px solid var(--fx-muted);
+    border-radius: 0.4em;
+  }
+
+  .fx-btn {
+    padding: 0.55em 0.9em;
+    border-radius: 0.4em;
+    color: #ffffff;
+    background: var(--fx-red);
+    white-space: nowrap;
+  }
+
+  .fx-table {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    border: 1px solid var(--fx-line);
+    border-radius: 0.35em;
+    overflow: hidden;
+  }
+
+  .fx-tr {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.3fr 0.8fr;
     gap: 4%;
+    padding: 0.55em 0.9em;
+    border-bottom: 1px solid var(--fx-line);
+  }
+
+  .fx-tr i {
+    display: block;
+    height: 0.45em;
+    border-radius: 0.25em;
+    background: var(--fx-muted);
+  }
+
+  .fx-th {
+    background: #f8f9fa;
+  }
+
+  .fx-th i {
+    background: #6c757d;
+  }
+
+  .fx-tr--on {
+    background: #fdf0f1;
+  }
+
+  .fx-tr--on i:first-child {
+    background: var(--fx-red);
+  }
+
+  .fx-pager {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.25em;
+    padding: 0.45em 0.9em;
+  }
+
+  .fx-pager span {
+    min-width: 1.9em;
+    padding: 0.3em 0.35em;
+    text-align: center;
+    color: var(--fx-red);
+    border: 1px solid var(--fx-line);
+    border-radius: 0.3em;
+  }
+
+  .fx-pager .on {
+    color: #ffffff;
+    background: var(--fx-red);
+    border-color: var(--fx-red);
+  }
+
+  .fx-mapwrap {
+    position: relative;
     min-height: 0;
   }
 
-  .s-table {
-    display: grid;
-    align-content: start;
-    gap: 7%;
-    padding: 5% 6%;
-    background: var(--bg-raised);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
+  .fx-attr {
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    padding: 0.2em 0.45em;
+    font-size: 0.75em;
+    color: #6c757d;
+    background: rgb(255 255 255 / 0.75);
+    border-top-left-radius: 0.3em;
   }
 
-  .s-th {
-    height: 6px;
-    border-radius: 3px;
-    background: var(--ink);
-    opacity: 0.55;
-  }
-
-  .s-tr {
+  .fx-map {
     display: block;
-    padding: 0.35em 0.4em;
-    border-radius: 3px;
-  }
-
-  .s-tr i {
-    display: block;
-    height: 5px;
-    border-radius: 3px;
-    background: var(--line-strong);
-  }
-
-  .s-tr--on {
-    background: var(--accent-soft);
-  }
-
-  .s-tr--on i {
-    background: var(--accent);
-  }
-
-  .s-map {
     width: 100%;
     height: 100%;
-    background: var(--bg-raised);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-  }
-
-  .s-grid {
-    fill: none;
-    stroke: var(--line);
-    stroke-width: 0.4;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .s-dot {
-    fill: var(--ink-3);
-    opacity: 0.55;
-  }
-
-  .s-dot--on {
-    fill: var(--accent);
-    opacity: 1;
-  }
-
-  .s-pager {
-    display: flex;
-    align-items: center;
-    gap: 0.35em;
-  }
-
-  .s-pager span {
-    min-width: 1.9em;
-    padding: 0.2em 0.35em;
-    text-align: center;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--bg-raised);
-  }
-
-  .s-pager .on {
-    color: var(--bg);
-    background: var(--ink);
-    border-color: var(--ink);
-  }
-
-  .s-pager .pre {
-    border-style: dashed;
-    border-color: var(--accent-line);
-    color: var(--accent-ink);
-  }
-
-  .s-pager em {
-    margin-inline-start: auto;
-    font-style: normal;
-    color: var(--accent-ink);
+    min-height: 0;
+    border: 1px solid var(--fx-line);
+    border-radius: 0.35em;
   }
 
   /* ── Wireframe placeholder ── */

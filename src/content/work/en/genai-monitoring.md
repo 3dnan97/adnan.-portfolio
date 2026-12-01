@@ -46,6 +46,10 @@ Reusable context managers wrap tool executions and individual model calls, captu
 **Reporting.**
 The existing admin dashboard now shows active time, tool usage, Langfuse-based cost aggregates and feedback in one place; the Langfuse UI covers deeper analysis of single AI runs.
 
+![Feedback section of the monitoring dashboard: score summary, star ratings per tool and thumbs feedback per AI output, each linked to its Langfuse trace](../../../assets/projects/genai-monitoring/feedback.png)
+
+*Feedback view of the dashboard: every rating is tied to the exact AI execution it refers to. Tool names, IDs and comments anonymized.*
+
 ## The decision that shaped it
 
 I started with a fully custom analytics SDK and a separate analytics service, meant to carry usage data, AI telemetry and feedback through one architecture.

@@ -46,6 +46,10 @@ Wiederverwendbare Context Manager umschließen Tool-Ausführungen und einzelne M
 **Reporting.**
 Das bestehende Admin-Dashboard zeigt aktive Nutzungszeit, Tool-Nutzung, Langfuse-basierte Kostenaggregate und Feedback an einem Ort; die Langfuse-Oberfläche deckt detailliertere Analysen einzelner KI-Läufe ab.
 
+![Feedback-Bereich des Monitoring-Dashboards: Score-Übersicht, Sternebewertungen pro Tool und Daumen-Feedback pro KI-Ausgabe, jeweils mit dem Langfuse-Trace verknüpft](../../../assets/projects/genai-monitoring/feedback.png)
+
+*Feedback-Ansicht des Dashboards: Jede Bewertung ist der konkreten KI-Ausführung zugeordnet. Tool-Namen, IDs und Kommentare anonymisiert.*
+
 ## Die Entscheidung, die alles geprägt hat
 
 Ich habe mit einem komplett eigenen Analytics-SDK und einem separaten Analytics-Service begonnen, die Nutzungsdaten, KI-Telemetrie und Feedback in einer Architektur erfassen sollten.

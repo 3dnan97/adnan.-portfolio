@@ -74,6 +74,7 @@ const liveUrl = data.liveUrl ?? project?.url;
           url={liveUrl ?? project?.displayUrl ?? slug}
           title={data.title}
           image={data.cover ?? project?.cover}
+          illustration={project?.illustration}
           alt={data.title}
           transitionName={`cover-${slug}`}
           eager

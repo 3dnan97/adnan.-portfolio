@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import type { PortfolioContent } from "../../data/portfolio";
+import { portrait } from "../../lib/assets";
 
 interface Props {
   content: PortfolioContent;
@@ -22,7 +24,13 @@ const { about } = content;
     </div>
 
     <aside class="facts reveal" style="--i:2">
-      {/* TODO(content): add a professional photo here (src/assets/portrait.jpg via astro:assets <Image>). */}
+      {
+        portrait && (
+          <figure class="portrait">
+            <Image src={portrait} alt={content.identity.name} widths={[320, 480, 720]} sizes="(min-width: 860px) 360px, 80vw" />
+          </figure>
+        )
+      }
       <dl>
         {
           about.facts.map((fact) => (
@@ -62,6 +70,24 @@ const { about } = content;
 
   .paragraphs p:first-child {
     color: var(--ink);
+  }
+
+  .portrait {
+    margin: 0 0 var(--space-5);
+    max-width: 360px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    background: var(--bg-sunken);
+  }
+
+  .portrait :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    filter: saturate(0.92);
   }
 
   .facts dl {

@@ -1,5 +1,6 @@
 import type { ImageMetadata } from "astro";
 import type { Locale } from "../lib/i18n";
+import { projectCover } from "../lib/assets";
 
 export type { Locale } from "../lib/i18n";
 export { locales } from "../lib/i18n";
@@ -40,6 +41,8 @@ type ProjectBase = {
   repoUrl?: string;
   /** Screenshot imported from src/assets/projects/<id>/… (shown inside a browser frame). */
   cover?: ImageMetadata;
+  /** Drawn schematic shown when there's no screenshot (e.g. internal tools). */
+  illustration?: "table-map";
   /** Shown in the browser-frame address bar when there's no public URL. */
   displayUrl?: string;
   internal?: boolean;
@@ -203,6 +206,7 @@ const projectBase: ProjectBase[] = [
     featured: true,
     internal: true,
     displayUrl: "internal · data-explorer",
+    illustration: "table-map",
     stacks: ["JavaScript", "Flask", "Cosmos DB", "Bootstrap"],
   },
   {
@@ -244,7 +248,7 @@ const projectBase: ProjectBase[] = [
 ];
 
 const buildProjects = (text: Record<string, ProjectText>): Project[] =>
-  projectBase.map((base) => ({ ...base, ...text[base.id] }));
+  projectBase.map((base) => ({ ...base, cover: base.cover ?? projectCover(base.id), ...text[base.id] }));
 
 /* ─────────────────────────────────────────────────────────────
    Content per locale
@@ -303,12 +307,12 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
         "I recently finished my B.Sc. in Computer Science at FH Aachen. My bachelor thesis at FEV Europe was a monitoring and feedback architecture for the company-wide GenAI platform: usage, AI cost and user feedback, in one place.",
         "Since October 2026 I work as a freelance full-stack developer, currently architecting a multilingual corporate platform for an international client in a TypeScript monorepo.",
       ],
-      // TODO(content): add work-permit status and availability date — German employers look for these.
       facts: [
         { label: "Based in", value: "Aachen, Germany" },
         { label: "Education", value: "B.Sc. Computer Science, FH Aachen (2026)" },
         { label: "Focus", value: "Full-stack · Performance · GenAI tooling" },
         { label: "Languages", value: "Arabic (native) · English (fluent) · German (business fluent)" },
+        { label: "Availability", value: "Available with ~4 weeks' notice" },
       ],
     },
     experience: {
@@ -547,12 +551,12 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
         "Mein B.Sc. Informatik an der FH Aachen habe ich kürzlich abgeschlossen. Meine Bachelorarbeit bei der FEV Europe war eine Monitoring- und Feedback-Architektur für die unternehmensweite GenAI-Plattform: Nutzung, KI-Kosten und Nutzerfeedback an einem Ort.",
         "Seit Oktober 2026 arbeite ich freiberuflich als Full-Stack-Entwickler und konzipiere aktuell eine mehrsprachige Unternehmensplattform für einen internationalen Kunden in einem TypeScript-Monorepo.",
       ],
-      // TODO(content): Arbeitserlaubnis und Verfügbarkeitsdatum ergänzen.
       facts: [
         { label: "Standort", value: "Aachen, Deutschland" },
         { label: "Studium", value: "B.Sc. Informatik, FH Aachen (2026)" },
         { label: "Fokus", value: "Full-Stack · Performance · GenAI-Tooling" },
         { label: "Sprachen", value: "Arabisch (Muttersprache) · Englisch (fließend) · Deutsch (verhandlungssicher)" },
+        { label: "Verfügbarkeit", value: "Mit ca. 4 Wochen Vorlaufzeit" },
       ],
     },
     experience: {
@@ -796,6 +800,7 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
         { label: "الدراسة", value: "بكالوريوس علوم الحاسوب، FH Aachen (2026)" },
         { label: "التركيز", value: "Full-Stack · الأداء · أدوات GenAI" },
         { label: "اللغات", value: "العربية (لغة أم) · الإنجليزية (بطلاقة) · الألمانية (مستوى مهني)" },
+        { label: "التوفر", value: "خلال 4 أسابيع تقريبًا من التعاقد" },
       ],
     },
     experience: {

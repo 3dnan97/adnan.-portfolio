@@ -11,10 +11,20 @@ const { hero, identity, ui } = content;
 
 // "*phrase*" in the tagline → accent italic
 const taglineParts = hero.tagline.split(/\*(.+?)\*/g).map((text, i) => ({ text, em: i % 2 === 1 }));
+
+// Name reveal: letter by letter for Latin scripts; word by word for Arabic (splitting letters breaks joining)
+let charIndex = 0;
+const nameWords = hero.name.split(" ").map((word) =>
+  (content.locale === "ar" ? [word] : [...word]).map((ch) => ({ ch, i: charIndex++ })),
+);
 ---
 
 <section id="top" class="hero">
-  <div class="glow" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <canvas class="dots"></canvas>
+  </div>
 
   <div class="container">
     <div class="hero-meta enter" style="--e:0">
@@ -29,7 +39,25 @@ const taglineParts = hero.tagline.split(/\*(.+?)\*/g).map((text, i) => ({ text, 
       <span class="role mono">{identity.role} · {identity.location}</span>
     </div>
 
-    <h1 class="name enter" style="--e:1">{hero.name}</h1>
+    <h1 class="name">
+      <span class="sr-only">{hero.name}</span>
+      <span aria-hidden="true">
+        {
+          nameWords.map((chars, wi) => (
+            <>
+              {wi > 0 && " "}
+              <span class="word">
+                {chars.map(({ ch, i }) => (
+                  <span class="ch" style={`--c:${i}`}>
+                    {ch}
+                  </span>
+                ))}
+              </span>
+            </>
+          ))
+        }
+      </span>
+    </h1>
 
     <div class="hero-grid">
       <div class="hero-copy">
@@ -39,7 +67,7 @@ const taglineParts = hero.tagline.split(/\*(.+?)\*/g).map((text, i) => ({ text, 
         <p class="summary enter" style="--e:3">{hero.summary}</p>
 
         <div class="ctas enter" style="--e:4">
-          <a class="btn btn--primary" href="#work">
+          <a class="btn btn--primary" href="#work" data-magnetic>
             {hero.ctaWork}
             <span class="arrow" aria-hidden="true">→</span>
           </a>
@@ -65,7 +93,10 @@ const taglineParts = hero.tagline.split(/\*(.+?)\*/g).map((text, i) => ({ text, 
       </div>
 
       <div class="hero-visual enter" style="--e:3">
-        <PerfTrace trace={hero.trace} />
+        <div class="tilt">
+          <PerfTrace trace={hero.trace} />
+          <span class="glare" aria-hidden="true"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -79,14 +110,66 @@ const taglineParts = hero.tagline.split(/\*(.+?)\*/g).map((text, i) => ({ text, 
     overflow: clip;
   }
 
-  .glow {
+  /* ── Living background: drifting blobs + interactive dot field ── */
+  .hero-bg {
     position: absolute;
-    inset-block-start: -20%;
-    inset-inline-end: -15%;
-    width: min(70vw, 900px);
-    aspect-ratio: 1;
-    background: radial-gradient(closest-side, var(--accent-soft), transparent);
+    inset: 0;
     pointer-events: none;
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    will-change: transform;
+  }
+
+  .blob-1 {
+    top: -18%;
+    inset-inline-end: -8%;
+    width: min(62vw, 760px);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 68%);
+    animation: drift-1 24s ease-in-out infinite alternate;
+  }
+
+  .blob-2 {
+    bottom: -10%;
+    inset-inline-start: 18%;
+    width: min(48vw, 560px);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, color-mix(in srgb, #e0a96d 26%, transparent), transparent 70%);
+    animation: drift-2 30s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift-1 {
+    to {
+      transform: translate(-12%, 14%) scale(1.12);
+    }
+  }
+
+  @keyframes drift-2 {
+    to {
+      transform: translate(16%, -18%) scale(0.9);
+    }
+  }
+
+  .dots {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 65% 40%, #000 35%, transparent 80%);
+    mask-image: radial-gradient(ellipse 85% 75% at 65% 40%, #000 35%, transparent 80%);
+    opacity: 0;
+    animation: fade-in 1.6s var(--ease-out) 0.3s forwards;
+  }
+
+  @keyframes fade-in {
+    to {
+      opacity: 1;
+    }
   }
 
   .hero .container {
@@ -196,7 +279,83 @@ const taglineParts = hero.tagline.split(/\*(.+?)\*/g).map((text, i) => ({ text, 
   .tagline em {
     font-style: italic;
     color: var(--accent-ink);
+    background: linear-gradient(currentColor, currentColor) 0 92% / 0% 1.5px no-repeat;
+    animation: draw-line 1s var(--ease-out) 1.3s forwards;
   }
+
+  :global([dir="rtl"]) .tagline em {
+    background-position: 100% 92%;
+  }
+
+  @keyframes draw-line {
+    to {
+      background-size: 100% 1.5px;
+    }
+  }
+
+  /* ── Name: letters rise in through a mask ── */
+  .name .word {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+    vertical-align: top;
+  }
+
+  :global(:lang(ar)) .name .word {
+    padding-block: 0.15em;
+    margin-block: -0.15em;
+  }
+
+  .name .ch {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise 1.1s var(--ease-out) forwards;
+    animation-delay: calc(var(--c) * 38ms + 120ms);
+    transition: color 0.4s ease;
+  }
+
+  .name .ch:hover {
+    color: var(--accent);
+    transition-duration: 0s;
+  }
+
+  @keyframes rise {
+    to {
+      transform: none;
+    }
+  }
+
+  /* ── Perf card: 3D tilt + sheen (pointer devices only, set by script) ── */
+  .tilt {
+    position: relative;
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .tilt.is-active {
+    transition-duration: 0.12s;
+  }
+
+  .glare {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.22), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  :global([data-theme="dark"]) .glare {
+    background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.07), transparent 45%);
+  }
+
+  .tilt.is-active .glare {
+    opacity: 1;
+  }
+
+
 
   :global(:lang(ar)) .tagline em {
     font-style: normal;
@@ -242,3 +401,147 @@ const taglineParts = hero.tagline.split(/\*(.+?)\*/g).map((text, i) => ({ text, 
     }
   }
 </style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const canvas = hero?.querySelector<HTMLCanvasElement>("canvas.dots");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ── Interactive dot field ─────────────────────────────── */
+  if (hero && canvas) {
+    const ctx = canvas.getContext("2d");
+    const GAP = 26;
+    const RADIUS = 170;
+    let width = 0;
+    let height = 0;
+    let ink = "#1a1612";
+    let accent = "#c4622d";
+    let running = false;
+    let visible = true;
+    let frame = 0;
+    const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
+
+    const readColors = () => {
+      const css = getComputedStyle(document.documentElement);
+      ink = css.getPropertyValue("--ink").trim() || ink;
+      accent = css.getPropertyValue("--accent").trim() || accent;
+    };
+
+    const draw = (t: number) => {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      pointer.x += (pointer.tx - pointer.x) * 0.14;
+      pointer.y += (pointer.ty - pointer.y) * 0.14;
+
+      for (let y = GAP / 2; y < height; y += GAP) {
+        for (let x = GAP / 2; x < width; x += GAP) {
+          // slow travelling wave keeps the field alive without a cursor
+          const wave = 0.5 + 0.5 * Math.sin(x * 0.011 + y * 0.017 - t * 0.0008);
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          let near = Math.max(0, 1 - dist / RADIUS);
+          near = near * near * (3 - 2 * near); // smoothstep
+
+          const px = x + (dx / dist) * near * 9;
+          const py = y + (dy / dist) * near * 9;
+          const r = 0.9 + wave * 0.45 + near * 1.9;
+
+          ctx.globalAlpha = (0.07 + wave * 0.09) * (1 - near);
+          ctx.fillStyle = ink;
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (near > 0.01) {
+            ctx.globalAlpha = near * 0.85;
+            ctx.fillStyle = accent;
+            ctx.beginPath();
+            ctx.arc(px, py, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const loop = (t: number) => {
+      draw(t);
+      frame = requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (running || reduceMotion || !visible || document.hidden) return;
+      running = true;
+      frame = requestAnimationFrame(loop);
+    };
+
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+    };
+
+    const resize = () => {
+      const rect = hero.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!running) draw(0);
+    };
+
+    readColors();
+    resize();
+    new ResizeObserver(resize).observe(hero);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      visible ? start() : stop();
+    }).observe(hero);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    new MutationObserver(() => {
+      readColors();
+      if (!running) draw(0);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    if (finePointer) {
+      hero.addEventListener("pointermove", (e) => {
+        const rect = hero.getBoundingClientRect();
+        pointer.tx = e.clientX - rect.left;
+        pointer.ty = e.clientY - rect.top;
+        if (pointer.x < -999) {
+          pointer.x = pointer.tx;
+          pointer.y = pointer.ty;
+        }
+      });
+      hero.addEventListener("pointerleave", () => {
+        pointer.tx = -9999;
+        pointer.ty = -9999;
+      });
+    }
+    start();
+  }
+
+  /* ── Tilt card (mouse/trackpad only) ── */
+  if (hero && finePointer && !reduceMotion) {
+    const tilt = hero.querySelector<HTMLElement>(".tilt");
+    tilt?.addEventListener("pointermove", (e) => {
+      const r = tilt.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width;
+      const ny = (e.clientY - r.top) / r.height;
+      tilt.classList.add("is-active");
+      tilt.style.setProperty("--ry", `${(nx - 0.5) * 9}deg`);
+      tilt.style.setProperty("--rx", `${(0.5 - ny) * 7}deg`);
+      tilt.style.setProperty("--gx", `${nx * 100}%`);
+      tilt.style.setProperty("--gy", `${ny * 100}%`);
+    });
+    tilt?.addEventListener("pointerleave", () => {
+      tilt.classList.remove("is-active");
+      tilt.style.setProperty("--rx", "0deg");
+      tilt.style.setProperty("--ry", "0deg");
+    });
+
+  }
+</script>

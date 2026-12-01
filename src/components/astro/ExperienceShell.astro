@@ -1,6 +1,7 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
 import { highlightMetrics } from "../../lib/text";
+import SplitWords from "./SplitWords.astro";
 
 interface Props {
   content: PortfolioContent;
@@ -15,16 +16,16 @@ const VISIBLE_BULLETS = 3;
   <div class="container layout">
     <header class="section-head sticky reveal">
       <span class="eyebrow">{content.sectionLabels.experience}</span>
-      <h2 class="section-title">{experience.heading}</h2>
+      <h2 class="section-title"><SplitWords text={experience.heading} /></h2>
     </header>
 
-    <ol class="timeline">
+    <ol class="timeline" data-timeline>
       {
         experience.items.map((entry, i) => {
           const visible = entry.bullets.slice(0, VISIBLE_BULLETS);
           const hidden = entry.bullets.slice(VISIBLE_BULLETS);
           return (
-            <li class="entry reveal" style={`--i:${i}`}>
+            <li class="entry reveal" style={`--i:${i}`} data-timeline-entry>
               <p class="period mono">{entry.period}</p>
               <div class="entry-body">
                 <h3>{entry.title}</h3>
@@ -80,10 +81,71 @@ const VISIBLE_BULLETS = 3;
   }
 
   .timeline {
+    --rail: 0.3rem;
+    /* vertical centre of the first line of the date = where every dot sits */
+    --dot-y: calc(var(--space-6) + 0.45rem + 0.5625rem);
+    position: relative;
     margin: 0;
     padding: 0;
+    padding-inline-start: 2rem;
     list-style: none;
-    border-top: 1px solid var(--line);
+  }
+
+  /* rail + accent fill driven by scroll (--progress set in scripts/motion.ts) */
+  .timeline::before,
+  .timeline::after {
+    content: "";
+    position: absolute;
+    top: var(--rail-start, var(--dot-y));
+    height: var(--rail-length, calc(100% - 2 * var(--dot-y)));
+    inset-inline-start: var(--rail);
+    width: 1px;
+    background: var(--line-strong);
+  }
+
+  .timeline::after {
+    width: 2px;
+    margin-inline-start: -0.5px;
+    background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent) 60%, transparent));
+    transform: scaleY(var(--progress, 0));
+    transform-origin: top;
+  }
+
+  .entry {
+    position: relative;
+  }
+
+  .entry::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--dot-y) - 4.5px);
+    inset-inline-start: calc(-2rem + var(--rail) - 4.5px);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--line-strong);
+    transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .entry.is-passed::before {
+    border-color: var(--accent);
+  }
+
+  .entry.is-current::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  .entry .period {
+    transition: color var(--dur) var(--ease-out);
+  }
+
+  .entry.is-current .period {
+    color: var(--accent-ink);
   }
 
   .entry {
@@ -91,7 +153,10 @@ const VISIBLE_BULLETS = 3;
     grid-template-columns: 9.5rem minmax(0, 1fr);
     gap: var(--space-5);
     padding-block: var(--space-6);
-    border-bottom: 1px solid var(--line);
+  }
+
+  .entry + .entry {
+    border-top: 1px solid var(--line);
   }
 
   .period {

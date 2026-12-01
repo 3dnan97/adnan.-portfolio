@@ -1,5 +1,6 @@
 ---
 import FeaturedProject from "./FeaturedProject.astro";
+import SplitWords from "./SplitWords.astro";
 import type { PortfolioContent } from "../../data/portfolio";
 import { getCaseStudies, caseStudyPath } from "../../lib/work";
 
@@ -22,7 +23,7 @@ const others = projects.items.filter((p) => !p.featured);
   <div class="container">
     <header class="section-head reveal">
       <span class="eyebrow">{content.sectionLabels.work}</span>
-      <h2 class="section-title">{projects.heading}</h2>
+      <h2 class="section-title"><SplitWords text={projects.heading} /></h2>
       <p class="section-lede">{projects.lede}</p>
     </header>
 

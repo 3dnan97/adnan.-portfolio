@@ -1,133 +1,200 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
+import { highlightMetrics } from "../../lib/text";
 
 interface Props {
   content: PortfolioContent;
 }
 
 const { content } = Astro.props;
+const { experience, ui } = content;
+const VISIBLE_BULLETS = 3;
 ---
 
-<section id="experience" class="section dark reveal">
-  <div class="container" style="display:grid;gap:24px;width:100%;">
-    <div class="stagger-child">
-      <div class="kicker">{content.sectionLabels.experience}</div>
-      <h2 style="font-size:clamp(34px,6vw,58px);margin-top:8px;">
-        {content.experience.heading}
-      </h2>
-    </div>
+<section id="experience" class="section section--inverse">
+  <div class="container layout">
+    <header class="section-head sticky reveal">
+      <span class="eyebrow">{content.sectionLabels.experience}</span>
+      <h2 class="section-title">{experience.heading}</h2>
+    </header>
 
-    <div class="timeline">
+    <ol class="timeline">
       {
-        content.experience.items.map((entry, i) => (
-          <article class={`timeline-entry motion-lift stagger-child`}>
-            <div class="timeline-dot" />
-            <div class="timeline-body">
-              <p class="timeline-meta">
-                {entry.company} · {entry.period}
-              </p>
-              <h3>{entry.title}</h3>
-              {entry.bullets.length > 0 && (
-                <ul>
-                  {entry.bullets.map((bullet) => (
-                    <li>{bullet}</li>
+        experience.items.map((entry, i) => {
+          const visible = entry.bullets.slice(0, VISIBLE_BULLETS);
+          const hidden = entry.bullets.slice(VISIBLE_BULLETS);
+          return (
+            <li class="entry reveal" style={`--i:${i}`}>
+              <p class="period mono">{entry.period}</p>
+              <div class="entry-body">
+                <h3>{entry.title}</h3>
+                <p class="company">{entry.company}</p>
+                <ul class="bullets">
+                  {visible.map((b) => (
+                    <li set:html={highlightMetrics(b)} />
                   ))}
                 </ul>
-              )}
-            </div>
-          </article>
-        ))
+                {hidden.length > 0 && (
+                  <details class="more">
+                    <summary>
+                      <span class="when-closed">
+                        {ui.showMore} (+{hidden.length})
+                      </span>
+                      <span class="when-open">{ui.showLess}</span>
+                    </summary>
+                    <ul class="bullets">
+                      {hidden.map((b) => (
+                        <li set:html={highlightMetrics(b)} />
+                      ))}
+                    </ul>
+                  </details>
+                )}
+                {entry.stack && (
+                  <ul class="tag-row">
+                    {entry.stack.map((s) => (
+                      <li class="tag">{s}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          );
+        })
       }
-    </div>
+    </ol>
   </div>
 </section>
 
 <style>
-  .timeline {
+  .layout {
     display: grid;
-    gap: 0;
-    position: relative;
-    padding-inline-start: 28px;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
   }
 
-  .timeline::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: -1px;
-    top: 10px;
-    bottom: 10px;
-    width: 1px;
-    background: linear-gradient(to bottom, var(--accent), transparent);
-    opacity: 0.4;
-  }
-
-  .timeline-entry {
-    position: relative;
-    padding: 20px;
-    padding-inline-start: 24px;
-    border: 1px solid #2e2a25;
-    margin-bottom: 12px;
-    display: grid;
-    gap: 10px;
-    background: #1e1b16;
-    transition: background 300ms ease, border-color 300ms ease,
-      transform 300ms ease, box-shadow 300ms ease;
-  }
-
-  .timeline-entry:last-child {
+  .sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
     margin-bottom: 0;
   }
 
-  .timeline-entry:hover {
-    background: #221f19;
-    border-color: rgba(196, 98, 45, 0.4);
-  }
-
-  .timeline-dot {
-    position: absolute;
-    inset-inline-start: -35px;
-    top: 5px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 2px solid #1a1612;
-    box-shadow: 0 0 0 3px rgba(196, 98, 45, 0.2);
-    transition: box-shadow 300ms ease;
-  }
-
-  .timeline-entry:hover .timeline-dot {
-    box-shadow: 0 0 0 5px rgba(196, 98, 45, 0.18);
-  }
-
-  .timeline-body {
-    display: grid;
-    gap: 6px;
-  }
-
-  .timeline-meta {
+  .timeline {
     margin: 0;
-    color: #6f6660;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .period {
+    padding-top: 0.45rem;
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+
+  .entry-body {
+    display: grid;
+    gap: var(--space-3);
   }
 
   h3 {
-    font-size: clamp(22px, 4vw, 30px);
-    color: #f5f0e8;
+    font-size: var(--fs-lg);
+    line-height: 1.15;
   }
 
-  ul {
-    margin: 4px 0 0 0;
-    padding-inline-start: 18px;
+  .company {
+    font-size: var(--fs-sm);
+    color: var(--accent-ink);
+  }
+
+  .bullets {
     display: grid;
-    gap: 5px;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  li {
-    color: var(--dark-soft);
-    font-size: 15px;
-    line-height: 1.5;
+  .bullets li {
+    position: relative;
+    padding-inline-start: 1.25rem;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+
+  .bullets li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.7em;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--ink-3);
+  }
+
+  .more summary {
+    display: inline-flex;
+    gap: 0.4rem;
+    font: 500 var(--fs-xs) / 1 var(--ff-mono);
+    color: var(--ink-3);
+    cursor: pointer;
+    list-style: none;
+    padding-block: 0.35rem;
+  }
+
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .more summary::before {
+    content: "+";
+    color: var(--accent-ink);
+  }
+
+  .more[open] summary::before {
+    content: "−";
+  }
+
+  .more summary:hover {
+    color: var(--ink);
+  }
+
+  .more .when-open,
+  .more[open] .when-closed {
+    display: none;
+  }
+
+  .more[open] .when-open {
+    display: inline;
+  }
+
+  .tag-row {
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 960px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .sticky {
+      position: static;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
   }
 </style>

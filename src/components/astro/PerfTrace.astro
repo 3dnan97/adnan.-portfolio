@@ -1,0 +1,220 @@
+---
+/**
+ * Hero signature element: a dev-tools-style panel that shows real
+ * before/after measurements as bars drawn to scale. The "after" bars start
+ * at full length and shrink to their real size — the page literally shows
+ * things getting faster.
+ */
+import type { PortfolioContent } from "../../data/portfolio";
+
+interface Props {
+  trace: PortfolioContent["hero"]["trace"];
+}
+
+const { trace } = Astro.props;
+const rows = trace.rows.map((row) => {
+  const ratio = row.afterValue / row.beforeValue;
+  return {
+    ...row,
+    width: `${Math.max(ratio * 100, 3).toFixed(1)}%`,
+    delta: `−${Math.round((1 - ratio) * 100)}%`,
+  };
+});
+---
+
+<figure class="trace" aria-label={trace.title}>
+  <div class="trace-top">
+    <span class="file"><span class="dot" aria-hidden="true"></span>{trace.title}</span>
+    <span class="legend" aria-hidden="true">
+      <span class="lg lg-before">{trace.beforeLabel}</span>
+      <span class="lg lg-after">{trace.afterLabel}</span>
+    </span>
+  </div>
+
+  <ol class="rows">
+    {
+      rows.map((row, i) => (
+        <li class="row" style={`--w:${row.width};--d:${0.9 + i * 0.25}s`}>
+          <div class="row-head">
+            <span class="label">{row.label}</span>
+            <span class="delta" dir="ltr">{row.delta}</span>
+          </div>
+          <div class="bars">
+            <div class="bar-line">
+              <span class="bar bar-before" />
+              <span class="val" dir="ltr">
+                <span class="sr-only">{trace.beforeLabel}: </span>
+                {row.before}
+              </span>
+            </div>
+            <div class="bar-line">
+              <span class="bar bar-after" />
+              <span class="val val-after" dir="ltr">
+                <span class="sr-only">{trace.afterLabel}: </span>
+                {row.after}
+              </span>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <figcaption>{trace.caption}</figcaption>
+</figure>
+
+<style>
+  .trace {
+    margin: 0;
+    padding: var(--space-5);
+    font-family: var(--ff-mono);
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .trace-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-4);
+    border-bottom: 1px dashed var(--line-strong);
+  }
+
+  .file {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+    direction: ltr;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 20%, transparent);
+  }
+
+  .legend {
+    display: inline-flex;
+    gap: var(--space-4);
+    color: var(--ink-3);
+  }
+
+  .lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .lg::before {
+    content: "";
+    width: 10px;
+    height: 4px;
+    border-radius: 2px;
+  }
+
+  .lg-before::before {
+    background: var(--line-strong);
+  }
+
+  .lg-after::before {
+    background: var(--accent);
+  }
+
+  .rows {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: 0.55rem;
+  }
+
+  .label {
+    color: var(--ink);
+    font-family: var(--ff-sans);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+
+  .delta {
+    color: var(--success);
+    font-weight: 500;
+  }
+
+  .bars {
+    display: grid;
+    gap: 6px;
+  }
+
+  .bar-line {
+    display: grid;
+    grid-template-columns: 1fr 5.5rem;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .bar {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+  }
+
+  .bar-before {
+    width: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--line-strong) 0 4px,
+      color-mix(in srgb, var(--line-strong) 55%, transparent) 4px 8px
+    );
+  }
+
+  .bar-after {
+    width: var(--w);
+    background: var(--accent);
+    animation: shrink 1.4s var(--ease-out) var(--d) both;
+  }
+
+  @keyframes shrink {
+    from {
+      width: 100%;
+    }
+    to {
+      width: var(--w);
+    }
+  }
+
+  .val {
+    color: var(--ink-3);
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .val-after {
+    color: var(--accent-ink);
+    font-weight: 500;
+  }
+
+  figcaption {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px dashed var(--line-strong);
+    color: var(--ink-3);
+    font-size: 0.72rem;
+  }
+</style>

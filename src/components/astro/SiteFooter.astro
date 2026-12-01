@@ -1,0 +1,59 @@
+---
+import type { PortfolioContent } from "../../data/portfolio";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <p>© {year} · {content.contact.footerNote}</p>
+    <ul class="links">
+      <li><a href={content.identity.githubUrl} target="_blank" rel="noreferrer">GitHub</a></li>
+      <li><a href={content.identity.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a></li>
+      <li><a href={`mailto:${content.identity.email}`}>Email</a></li>
+      {/* TODO(legal): add Impressum / Datenschutz links here once the pages exist. */}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--inverse-bg);
+    color: var(--inverse-ink-3);
+    border-top: 1px solid var(--inverse-line);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+    padding-block: var(--space-5);
+  }
+
+  .links {
+    display: flex;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--inverse-ink-2);
+    text-decoration: none;
+    transition: color var(--dur-fast);
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+</style>

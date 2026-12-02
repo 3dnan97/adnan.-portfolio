@@ -146,6 +146,8 @@ export type PortfolioContent = {
     showLess: string;
     copyEmail: string;
     copied: string;
+    /** Live self-measurement line in the hero. {v} is replaced in the browser. */
+    telemetry: { label: string; loaded: string; weight: string; thirdParty: string };
     orWrite: string;
     backToWork: string;
     nextProject: string;
@@ -298,8 +300,8 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       ctaWork: "See selected work",
       ctaContact: "Get in touch",
       trace: {
-        title: "perf.log",
-        caption: "Measured in production — not a benchmark.",
+        title: "Before / after, measured in production",
+        caption: "FEV Europe internal tools, 2025–26. Real users, not a benchmark.",
         beforeLabel: "before",
         afterLabel: "after",
         rows: [
@@ -310,11 +312,11 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       },
     },
     sectionLabels: {
-      work: "01 — Selected work",
-      experience: "02 — Experience",
-      about: "03 — About",
-      skills: "04 — Toolkit",
-      contact: "05 — Contact",
+      work: "Selected work",
+      experience: "Experience",
+      about: "About",
+      skills: "Toolkit",
+      contact: "Contact",
     },
     about: {
       heading: "Frontend polish, backend depth.",
@@ -511,6 +513,7 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       showLess: "Show less",
       copyEmail: "Copy email",
       copied: "Copied!",
+      telemetry: { label: "This page, measured on your device:", loaded: "loaded in {v}", weight: "{v} transferred", thirdParty: "{v} third-party requests" },
       orWrite: "Or send a message",
       backToWork: "All work",
       nextProject: "Next project",
@@ -560,8 +563,8 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       ctaWork: "Ausgewählte Projekte",
       ctaContact: "Kontakt aufnehmen",
       trace: {
-        title: "perf.log",
-        caption: "In Produktion gemessen — kein Benchmark.",
+        title: "Vorher / nachher, in Produktion gemessen",
+        caption: "Interne Tools bei FEV Europe, 2025–26. Echte Nutzung, kein Benchmark.",
         beforeLabel: "vorher",
         afterLabel: "nachher",
         rows: [
@@ -572,11 +575,11 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       },
     },
     sectionLabels: {
-      work: "01 — Ausgewählte Projekte",
-      experience: "02 — Erfahrung",
-      about: "03 — Über mich",
-      skills: "04 — Toolkit",
-      contact: "05 — Kontakt",
+      work: "Ausgewählte Projekte",
+      experience: "Erfahrung",
+      about: "Über mich",
+      skills: "Toolkit",
+      contact: "Kontakt",
     },
     about: {
       heading: "Frontend-Feinschliff, Backend-Tiefe.",
@@ -773,6 +776,7 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       showLess: "Weniger anzeigen",
       copyEmail: "E-Mail kopieren",
       copied: "Kopiert!",
+      telemetry: { label: "Diese Seite, gemessen auf Ihrem Gerät:", loaded: "geladen in {v}", weight: "{v} übertragen", thirdParty: "{v} Anfragen an Drittanbieter" },
       orWrite: "Oder schreib mir direkt",
       backToWork: "Alle Projekte",
       nextProject: "Nächstes Projekt",
@@ -822,8 +826,8 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       ctaWork: "شاهد أعمالي",
       ctaContact: "تواصل معي",
       trace: {
-        title: "perf.log",
-        caption: "أرقام مُقاسة في بيئة الإنتاج.",
+        title: "قبل / بعد، مُقاسة في بيئة الإنتاج",
+        caption: "أدوات داخلية في FEV Europe، 2025–2026. استخدام حقيقي، لا اختبار معياري.",
         beforeLabel: "قبل",
         afterLabel: "بعد",
         rows: [
@@ -834,11 +838,11 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       },
     },
     sectionLabels: {
-      work: "01 — أعمال مختارة",
-      experience: "02 — الخبرة",
-      about: "03 — نبذة",
-      skills: "04 — الأدوات",
-      contact: "05 — تواصل",
+      work: "أعمال مختارة",
+      experience: "الخبرة",
+      about: "نبذة",
+      skills: "الأدوات",
+      contact: "تواصل",
     },
     about: {
       heading: "إتقان الواجهة، وعمق الخلفية.",
@@ -1033,6 +1037,7 @@ const portfolioContent: Record<Locale, PortfolioContent> = {
       showLess: "عرض أقل",
       copyEmail: "نسخ البريد",
       copied: "تم النسخ!",
+      telemetry: { label: "هذه الصفحة، مُقاسة على جهازك:", loaded: "التحميل: {v}", weight: "الحجم المنقول: {v}", thirdParty: "طلبات لأطراف خارجية: {v}" },
       orWrite: "أو أرسل رسالة",
       backToWork: "كل الأعمال",
       nextProject: "المشروع التالي",

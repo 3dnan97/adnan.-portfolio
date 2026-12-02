@@ -150,9 +150,8 @@ const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
     overflow: hidden;
     background: var(--bg-raised);
     border: 1px solid var(--line-strong);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
-    transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
+    border-radius: var(--radius);
+    transition: border-color var(--dur) var(--ease-out);
   }
 
   .chrome {
@@ -194,7 +193,7 @@ const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
     text-overflow: ellipsis;
     white-space: nowrap;
     background: var(--bg-raised);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
   }
 
   .viewport {
@@ -439,6 +438,7 @@ const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   .w-title {
     font-family: var(--ff-display);
     font-size: clamp(1.25rem, 0.8rem + 1.6vw, 2.1rem);
+    font-weight: 700;
     line-height: 1.05;
     color: var(--ink);
     max-width: 16ch;
@@ -459,7 +459,7 @@ const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
     width: 22%;
     height: 18px;
     margin-top: 6px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--accent);
   }
 

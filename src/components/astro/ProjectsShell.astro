@@ -1,6 +1,5 @@
 ---
 import FeaturedProject from "./FeaturedProject.astro";
-import SplitWords from "./SplitWords.astro";
 import type { PortfolioContent } from "../../data/portfolio";
 import { getCaseStudies, caseStudyPath } from "../../lib/work";
 
@@ -23,7 +22,7 @@ const others = projects.items.filter((p) => !p.featured);
   <div class="container">
     <header class="section-head reveal">
       <span class="eyebrow">{content.sectionLabels.work}</span>
-      <h2 class="section-title"><SplitWords text={projects.heading} /></h2>
+      <h2 class="section-title">{projects.heading}</h2>
       <p class="section-lede">{projects.lede}</p>
     </header>
 
@@ -38,14 +37,14 @@ const others = projects.items.filter((p) => !p.featured);
     {
       others.length > 0 && (
         <div class="more reveal">
-          <h3 class="more-title mono">{projects.moreHeading}</h3>
+          <h3 class="more-title">{projects.moreHeading}</h3>
           <ul class="index">
             {others.map((project) => {
               const href = caseStudyHref(project.id) ?? project.url;
               const external = !caseStudyHref(project.id) && Boolean(project.url);
               return (
                 <li class="index-row">
-                  <span class="year mono">{project.year}</span>
+                  <span class="year">{project.year}</span>
                   <div class="index-main">
                     <h4>
                       {href ? (
@@ -64,7 +63,7 @@ const others = projects.items.filter((p) => !p.featured);
                       <li class="tag">{s}</li>
                     ))}
                   </ul>
-                  {project.badge && <span class="index-badge mono">{project.badge}</span>}
+                  {project.badge && <span class="index-badge">{project.badge}</span>}
                 </li>
               );
             })}
@@ -88,8 +87,6 @@ const others = projects.items.filter((p) => !p.featured);
   .more-title {
     font-size: var(--fs-xs);
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--ink-3);
     padding-bottom: var(--space-4);
     border-bottom: 1px solid var(--line-strong);

@@ -19,17 +19,13 @@ const links = [
   { id: "about", label: nav.about },
   { id: "contact", label: nav.contact },
 ];
-const [firstName, ...rest] = identity.name.split(" ");
 ---
 
 <header class="site-header" data-open="false">
   <div class="container bar">
     <a class="brand" href={localeBase(locale)} aria-label={`${identity.name} — home`}>
       <LogoMark size={30} />
-      <span class="brand-name" aria-hidden="true">
-        <span>{firstName}</span>
-        <span>{rest.join(" ")}</span>
-      </span>
+      <span class="brand-name" aria-hidden="true">{identity.name}</span>
     </a>
 
     <nav class="primary" id="site-nav" aria-label="Primary">
@@ -89,7 +85,6 @@ const [firstName, ...rest] = identity.name.split(" ");
       </button>
     </div>
   </div>
-  <div class="progress" aria-hidden="true"></div>
 </header>
 
 <style>
@@ -98,24 +93,14 @@ const [firstName, ...rest] = identity.name.split(" ");
     top: 0;
     z-index: 50;
     height: var(--header-h);
-    background: color-mix(in srgb, var(--bg) 0%, transparent);
-    border-bottom: 1px solid transparent;
-    transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
-  }
-
-  .site-header.is-scrolled {
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    border-bottom-color: var(--line);
-    backdrop-filter: saturate(1.4) blur(14px);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  }
-
-  /* backdrop-filter would make the fixed mobile sheet position relative to the header */
-  .site-header[data-open="true"] {
     background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur) var(--ease-out);
+  }
+
+  .site-header.is-scrolled,
+  .site-header[data-open="true"] {
     border-bottom-color: var(--line);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 
   .bar {
@@ -135,18 +120,8 @@ const [firstName, ...rest] = identity.name.split(" ");
   }
 
   .brand-name {
-    display: grid;
-    font: 600 0.66rem / 1.15 var(--ff-sans);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .brand-name span:last-child {
-    color: var(--ink-3);
-  }
-
-  :global(:lang(ar)) .brand-name {
-    letter-spacing: 0.08em;
+    font: 700 1.05rem / 1 var(--ff-display);
+    white-space: nowrap;
   }
 
   /* Primary nav */
@@ -265,36 +240,6 @@ const [firstName, ...rest] = identity.name.split(" ");
     transform: translateY(-3.25px) rotate(-45deg);
   }
 
-  /* Scroll progress — CSS scroll-driven animation (no JS); hidden where unsupported */
-  .progress {
-    position: absolute;
-    inset-inline: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: var(--origin, left);
-    opacity: 0;
-  }
-
-  :global([dir="rtl"]) .progress {
-    --origin: right;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .progress {
-      opacity: 1;
-      animation: grow-progress linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-
-  @keyframes grow-progress {
-    to {
-      transform: scaleX(1);
-    }
-  }
-
   /* ── Mobile ── */
   @media (max-width: 860px) {
     .menu-toggle {
@@ -339,6 +284,7 @@ const [firstName, ...rest] = identity.name.split(" ");
       padding: 1.1rem 0;
       font-family: var(--ff-display);
       font-size: var(--fs-xl);
+      font-weight: 700;
       color: var(--ink);
     }
 
@@ -367,7 +313,7 @@ const [firstName, ...rest] = identity.name.split(" ");
   const menuBtn = header?.querySelector<HTMLButtonElement>(".menu-toggle");
   const themeBtn = header?.querySelector<HTMLButtonElement>(".theme-toggle");
 
-  // Elevated background once the page is scrolled
+  // Hairline under the header once the page is scrolled
   if (header) {
     const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
     onScroll();

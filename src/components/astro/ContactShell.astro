@@ -1,6 +1,5 @@
 ---
 import ContactForm from "../react/ContactForm";
-import SplitWords from "./SplitWords.astro";
 import type { PortfolioContent } from "../../data/portfolio";
 
 interface Props {
@@ -22,11 +21,11 @@ const links = [
   <div class="container layout">
     <div class="intro reveal">
       <span class="eyebrow">{content.sectionLabels.contact}</span>
-      <h2 class="headline"><SplitWords text={content.contact.heading} /></h2>
+      <h2 class="headline">{content.contact.heading}</h2>
       <p class="lede">{content.contact.intro}</p>
 
       <div class="email-row">
-        <a class="email" href={`mailto:${identity.email}`} data-magnetic="0.12">{identity.email}</a>
+        <a class="email" href={`mailto:${identity.email}`}>{identity.email}</a>
         <button class="copy" type="button" data-copy={identity.email} data-copied={ui.copied} aria-label={ui.copyEmail}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2"></rect>
@@ -56,7 +55,7 @@ const links = [
     </div>
 
     <div class="form-wrap reveal" style="--i:1">
-      <p class="form-title mono">{ui.orWrite}</p>
+      <p class="form-title">{ui.orWrite}</p>
       <ContactForm
         client:visible
         accessKey={web3FormsAccessKey}
@@ -111,6 +110,7 @@ const links = [
 
   .email {
     font-family: var(--ff-display);
+    font-weight: 700;
     font-size: clamp(1.5rem, 1rem + 2.2vw, 2.6rem);
     line-height: 1.1;
     color: var(--ink);
@@ -127,14 +127,6 @@ const links = [
 
   .email:hover {
     color: var(--accent-ink);
-    animation: sweep 0.6s var(--ease-out);
-  }
-
-  /* underline re-draws from the reading side on hover */
-  @keyframes sweep {
-    from {
-      background-size: 0% 1px;
-    }
   }
 
   :global([dir="rtl"]) .email {
@@ -146,11 +138,11 @@ const links = [
     align-items: center;
     gap: 0.45rem;
     padding: 0.5rem 0.85rem;
-    font: 500 var(--fs-xs) / 1 var(--ff-mono);
+    font: 500 var(--fs-sm) / 1 var(--ff-sans);
     color: var(--ink-2);
     background: transparent;
     border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     cursor: pointer;
     transition: border-color var(--dur-fast), color var(--dur-fast);
   }
@@ -184,8 +176,6 @@ const links = [
   .form-title {
     margin-bottom: var(--space-5);
     font-size: var(--fs-xs);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--ink-3);
   }
 
@@ -207,9 +197,7 @@ const links = [
   }
 
   .form-wrap :global(.cf-label) {
-    font: 500 var(--fs-xs) / 1.2 var(--ff-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font: 600 var(--fs-xs) / 1.2 var(--ff-sans);
     color: var(--ink-3);
   }
 

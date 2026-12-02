@@ -1,7 +1,6 @@
 ---
 import type { PortfolioContent } from "../../data/portfolio";
 import { highlightMetrics } from "../../lib/text";
-import SplitWords from "./SplitWords.astro";
 
 interface Props {
   content: PortfolioContent;
@@ -16,7 +15,7 @@ const VISIBLE_BULLETS = 3;
   <div class="container layout">
     <header class="section-head sticky reveal">
       <span class="eyebrow">{content.sectionLabels.experience}</span>
-      <h2 class="section-title"><SplitWords text={experience.heading} /></h2>
+      <h2 class="section-title">{experience.heading}</h2>
     </header>
 
     <ol class="timeline" data-timeline>
@@ -26,7 +25,7 @@ const VISIBLE_BULLETS = 3;
           const hidden = entry.bullets.slice(VISIBLE_BULLETS);
           return (
             <li class="entry reveal" style={`--i:${i}`} data-timeline-entry>
-              <p class="period mono">{entry.period}</p>
+              <p class="period">{entry.period}</p>
               <div class="entry-body">
                 <h3>{entry.title}</h3>
                 <p class="company">{entry.company}</p>
@@ -209,7 +208,7 @@ const VISIBLE_BULLETS = 3;
   .more summary {
     display: inline-flex;
     gap: 0.4rem;
-    font: 500 var(--fs-xs) / 1 var(--ff-mono);
+    font: 500 var(--fs-sm) / 1 var(--ff-sans);
     color: var(--ink-3);
     cursor: pointer;
     list-style: none;

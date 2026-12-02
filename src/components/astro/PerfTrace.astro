@@ -1,9 +1,7 @@
 ---
 /**
- * Hero signature element: a dev-tools-style panel that shows real
- * before/after measurements as bars drawn to scale. The "after" bars start
- * at full length and shrink to their real size — the page literally shows
- * things getting faster.
+ * Real before/after measurements drawn to scale. The "after" bars start at
+ * full length and shrink once to their real size.
  */
 import type { PortfolioContent } from "../../data/portfolio";
 
@@ -24,7 +22,7 @@ const rows = trace.rows.map((row) => {
 
 <figure class="trace" aria-label={trace.title}>
   <div class="trace-top">
-    <span class="file"><span class="dot" aria-hidden="true"></span>{trace.title}</span>
+    <span class="title">{trace.title}</span>
     <span class="legend" aria-hidden="true">
       <span class="lg lg-before">{trace.beforeLabel}</span>
       <span class="lg lg-after">{trace.afterLabel}</span>
@@ -67,13 +65,11 @@ const rows = trace.rows.map((row) => {
   .trace {
     margin: 0;
     padding: var(--space-5);
-    font-family: var(--ff-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-sm);
     color: var(--ink-2);
     background: var(--bg-raised);
     border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius);
   }
 
   .trace-top {
@@ -83,27 +79,18 @@ const rows = trace.rows.map((row) => {
     gap: var(--space-3);
     padding-bottom: var(--space-4);
     margin-bottom: var(--space-4);
-    border-bottom: 1px dashed var(--line-strong);
+    border-bottom: 1px solid var(--line);
   }
 
-  .file {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+  .title {
+    font-weight: 600;
     color: var(--ink);
-    direction: ltr;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--success);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 20%, transparent);
   }
 
   .legend {
     display: inline-flex;
+    flex-shrink: 0;
+    font-size: var(--fs-xs);
     gap: var(--space-4);
     color: var(--ink-3);
   }
@@ -147,12 +134,12 @@ const rows = trace.rows.map((row) => {
 
   .label {
     color: var(--ink);
-    font-family: var(--ff-sans);
-    font-size: var(--fs-sm);
     font-weight: 500;
   }
 
   .delta {
+    font-family: var(--ff-mono);
+    font-size: 0.8rem;
     color: var(--success);
     font-weight: 500;
   }
@@ -200,6 +187,8 @@ const rows = trace.rows.map((row) => {
   }
 
   .val {
+    font-family: var(--ff-mono);
+    font-size: 0.78rem;
     color: var(--ink-3);
     text-align: end;
     white-space: nowrap;
@@ -213,8 +202,8 @@ const rows = trace.rows.map((row) => {
   figcaption {
     margin-top: var(--space-5);
     padding-top: var(--space-4);
-    border-top: 1px dashed var(--line-strong);
+    border-top: 1px solid var(--line);
     color: var(--ink-3);
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
   }
 </style>

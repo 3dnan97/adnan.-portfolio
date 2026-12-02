@@ -11,7 +11,6 @@ interface Props {
 }
 
 const { project, index, ui, caseStudyHref } = Astro.props;
-const number = String(index + 1).padStart(2, "0");
 const displayUrl = project.url ?? project.displayUrl ?? project.id;
 const primaryHref = caseStudyHref ?? project.url;
 // "99/100" → count 0→99 on scroll; values that don't start with a plain integer stay static
@@ -38,8 +37,7 @@ const metricParts = project.metric?.value.match(/^(\d+)(\D.*)?$/);
   </a>
 
   <div class="body">
-    <p class="meta mono">
-      <span class="idx">{number}</span>
+    <p class="meta">
       {project.year && <span>{project.year}</span>}
       {project.badge && <span>{project.badge}</span>}
     </p>
@@ -101,7 +99,7 @@ const metricParts = project.metric?.value.match(/^(\d+)(\D.*)?$/);
           </a>
         )
       }
-      {project.internal && !project.url && !caseStudyHref && <span class="internal mono">{ui.internalProject}</span>}
+      {project.internal && !project.url && !caseStudyHref && <span class="internal">{ui.internalProject}</span>}
     </div>
   </div>
 </article>
@@ -124,16 +122,7 @@ const metricParts = project.metric?.value.match(/^(\d+)(\D.*)?$/);
   }
 
   .media:hover :global(.frame) {
-    transform: translateY(-6px) rotate(-0.4deg);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .media:hover :global(.viewport > *) {
-    transform: scale(1.035);
-  }
-
-  .flip .media:hover :global(.frame) {
-    transform: translateY(-6px) rotate(0.4deg);
+    border-color: var(--ink-3);
   }
 
   .body {
@@ -146,13 +135,13 @@ const metricParts = project.metric?.value.match(/^(\d+)(\D.*)?$/);
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem 1rem;
-    font-size: var(--fs-xs);
-    letter-spacing: 0.04em;
+    font-size: var(--fs-sm);
     color: var(--ink-3);
   }
 
-  .idx {
-    color: var(--accent-ink);
+  .meta span + span::before {
+    content: "·";
+    margin-inline-end: 1rem;
   }
 
   h3 {

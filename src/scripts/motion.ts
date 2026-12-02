@@ -1,27 +1,11 @@
 /**
- * Site-wide motion. One small module, no library:
- *  - [data-magnetic]   elements drift slightly toward the cursor (mouse/trackpad only)
+ * Motion that carries information — nothing decorative:
  *  - [data-count]      numbers count up once when they scroll into view
  *  - [data-timeline]   an accent line fills as you scroll through it; the entry in the
  *                      middle of the screen gets `.is-current`
  * Everything respects prefers-reduced-motion.
  */
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-/* ── Magnetic elements ─────────────────────────────────── */
-if (finePointer && !reduceMotion) {
-  document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
-    const strength = Number(el.dataset.magnetic) || 0.22;
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - (r.left + r.width / 2)) * strength;
-      const y = (e.clientY - (r.top + r.height / 2)) * strength * 1.3;
-      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    });
-    el.addEventListener("pointerleave", () => (el.style.transform = ""));
-  });
-}
 
 /* ── Count-up numbers ──────────────────────────────────── */
 const counters = document.querySelectorAll<HTMLElement>("[data-count]");

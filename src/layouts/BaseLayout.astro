@@ -63,10 +63,11 @@ const personJsonLd = {
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
 
-    <Font cssVariable="--font-display" preload={[{ weight: 500, style: "normal" }]} />
+    <Font cssVariable="--font-display" preload={[{ weight: 700, style: "normal" }]} />
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />
-    {content.locale === "ar" && <Font cssVariable="--font-arabic" preload={[{ weight: 400 }]} />}
+    {/* Arabic glyphs are also used for the name on EN/DE; unicode-range keeps it from downloading until needed */}
+    <Font cssVariable="--font-arabic" preload={content.locale === "ar"} />
 
     <!-- Apply theme before first paint to avoid a flash -->
     <script is:inline>
@@ -95,7 +96,7 @@ const personJsonLd = {
     <SiteFooter content={content} />
 
     <script>
-      // Reveal-on-scroll. Elements get `.is-visible` once; stagger via --i.
+      // Marks `.reveal` elements once they scroll into view (used to start the typed URL in browser frames).
       const nodes = document.querySelectorAll<HTMLElement>(".reveal");
       if ("IntersectionObserver" in window && nodes.length) {
         const io = new IntersectionObserver(

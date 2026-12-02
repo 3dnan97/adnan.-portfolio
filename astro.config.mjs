@@ -13,15 +13,16 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Cormorant Garamond",
+      // Same pairing as the CV (Caladea headings, Noto Sans body) so both read as one system.
+      name: "Caladea",
       cssVariable: "--font-display",
-      weights: [400, 500, 600],
-      styles: ["normal", "italic"],
-      fallbacks: ["Georgia", "serif"],
+      weights: [400, 700],
+      styles: ["normal"],
+      fallbacks: ["Cambria", "Georgia", "serif"],
     },
     {
       provider: fontProviders.google(),
-      name: "Instrument Sans",
+      name: "Noto Sans",
       cssVariable: "--font-sans",
       weights: ["400 700"],
       styles: ["normal"],
@@ -37,9 +38,9 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: "IBM Plex Sans Arabic",
+      name: "Noto Sans Arabic",
       cssVariable: "--font-arabic",
-      weights: [300, 400, 500, 600],
+      weights: ["400 700"],
       styles: ["normal"],
       subsets: ["arabic"],
       fallbacks: ["Tahoma", "sans-serif"],

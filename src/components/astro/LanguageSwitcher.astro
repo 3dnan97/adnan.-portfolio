@@ -32,7 +32,7 @@ const { locale, label, alternates } = Astro.props;
     display: inline-flex;
     padding: 3px;
     border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: color-mix(in srgb, var(--bg-raised) 60%, transparent);
   }
 
@@ -42,11 +42,10 @@ const { locale, label, alternates } = Astro.props;
     min-width: 34px;
     height: 28px;
     padding-inline: 0.5rem;
-    font: 500 0.7rem / 1 var(--ff-mono);
-    letter-spacing: 0.06em;
+    font: 600 0.75rem / 1 var(--ff-sans);
     color: var(--ink-3);
     text-decoration: none;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     transition: color var(--dur-fast), background var(--dur-fast);
   }
 
